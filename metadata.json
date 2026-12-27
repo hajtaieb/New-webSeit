@@ -1,0 +1,6 @@
+{
+  "name": "Saltline Builders — Cliff House",
+  "description": "Custom coastal homes built on the cliff edge. From pencil-and-wash concept to finished concrete villa, explore Saltline Builders' projects and four-stage build process.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
