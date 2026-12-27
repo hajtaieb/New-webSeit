@@ -11,7 +11,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@100..900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter+Tight:wght@100..900&display=swap" rel="stylesheet" />
   <script>
     try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (_) {}
     try { window.scrollTo(0, 0); } catch (_) {}
@@ -71,7 +71,8 @@
       background: rgba(7, 26, 38, .9);
       border: 1px solid rgba(207, 234, 240, .2);
       border-radius: 999px;
-      padding: 5px 5px 5px 14px;
+      padding: 5px;
+      padding-inline-start: 14px;
       color: var(--lt);
       font-size: 12.5px;
       white-space: nowrap;
@@ -83,7 +84,7 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      margin-right: 12px;
+      margin-inline-end: 12px;
       flex-shrink: 0;
       font-weight: 500;
       font-size: 13.5px;
@@ -105,8 +106,38 @@
       opacity: 1;
       color: var(--acc-bright);
     }
+    nav.pill .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      margin-inline-start: 6px;
+      padding: 2px;
+      border-radius: 999px;
+      border: 1px solid rgba(207, 234, 240, .2);
+      background: rgba(255, 255, 255, .04);
+      direction: ltr;
+    }
+    nav.pill .lang-switch button {
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 500;
+      line-height: 1.1;
+      color: rgba(207, 234, 240, .72);
+      transition: background .2s ease, color .2s ease;
+    }
+    nav.pill .lang-switch button:hover {
+      color: #FFFFFF;
+    }
+    nav.pill .lang-switch button.active {
+      background: rgba(52, 209, 191, .22);
+      color: var(--acc-bright);
+    }
+    nav.pill .lang-switch button[data-lang="ar"] {
+      font-family: 'IBM Plex Sans Arabic', 'Inter Tight', system-ui, sans-serif;
+    }
     nav.pill button.q {
-      margin-left: 8px;
+      margin-inline-start: 6px;
       background: linear-gradient(135deg, #17B8C5, #0D9488);
       color: #FFFFFF;
       border-radius: 999px;
@@ -166,6 +197,16 @@
       opacity: 1;
       filter: blur(0);
       transition: opacity .18s ease-out, filter .18s ease-out;
+    }
+    .wd {
+      display: inline-block;
+      opacity: 0;
+      filter: blur(6px);
+      transition: opacity .36s var(--ease), filter .36s var(--ease);
+    }
+    .wd.in {
+      opacity: 1;
+      filter: blur(0);
     }
 
     /* ── Hero ── */
@@ -352,7 +393,7 @@
       flex-direction: column;
     }
     #apropos .stats > div + div {
-      border-left: 1px solid rgba(191, 227, 240, .18);
+      border-inline-start: 1px solid rgba(191, 227, 240, .18);
     }
     #apropos .stats b {
       font-weight: 500;
@@ -381,6 +422,7 @@
       height: 100vh;
       overflow: hidden;
       perspective: 1400px;
+      direction: ltr;
     }
     #services .track {
       position: absolute;
@@ -602,7 +644,7 @@
       height: min(60vh, 38vw);
       border-radius: calc(16 * var(--u));
       overflow: hidden;
-      margin-left: calc(40 * var(--u));
+      margin-inline-start: calc(40 * var(--u));
       background: var(--dark-card);
       box-shadow: 0 28px 70px rgba(2, 14, 24, .45);
     }
@@ -624,7 +666,7 @@
     }
     #parcours .pcard .cap {
       position: absolute;
-      left: calc(18 * var(--u));
+      inset-inline-start: calc(18 * var(--u));
       bottom: calc(18 * var(--u));
       z-index: 3;
       background: rgba(7, 26, 38, .86);
@@ -688,7 +730,7 @@
     }
     #cabinet .band-copy {
       position: absolute;
-      left: calc(100 * var(--u));
+      inset-inline-start: calc(100 * var(--u));
       bottom: calc(82 * var(--u));
       z-index: 2;
       max-width: calc(820 * var(--u));
@@ -728,9 +770,9 @@
     }
     #cabinet .st {
       position: absolute;
-      right: calc(100 * var(--u));
+      inset-inline-end: calc(100 * var(--u));
       bottom: calc(86 * var(--u));
-      text-align: right;
+      text-align: end;
       color: var(--lt);
       z-index: 2;
     }
@@ -787,6 +829,860 @@
       color: var(--acc-bright);
     }
 
+    /* ── Clinic Presentation Tokens (MediDental Identity) ── */
+    :root {
+      --md-turq: #20C7C5;
+      --md-white: #FFFFFF;
+      --md-lblue: #DFF5FF;
+      --md-sblue: #B8E5F5;
+      --md-navy: #123047;
+    }
+
+    /* ── Shared Presentation Section Chrome ── */
+    .md-sec {
+      padding: clamp(76px, 8vw, 120px) clamp(20px, 6vw, 96px);
+      position: relative;
+      color: var(--md-navy);
+    }
+    .md-sec.bg-white { background: var(--md-white); }
+    .md-sec.bg-lblue { background: linear-gradient(180deg, #F3FBFF 0%, var(--md-lblue) 100%); }
+    .md-sec.bg-soft { background: linear-gradient(180deg, #FFFFFF 0%, #EEF9FF 100%); }
+    .md-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+    .md-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      margin-bottom: clamp(32px, 4vw, 52px);
+      flex-wrap: wrap;
+    }
+    .md-eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+      color: #0FA6A4;
+      margin-bottom: 10px;
+    }
+    .md-head h2 {
+      font-size: clamp(30px, calc(50 * var(--u)), 52px);
+      font-weight: 400;
+      line-height: 1.09;
+      letter-spacing: -.03em;
+      color: var(--md-navy);
+    }
+    .md-head h2 em {
+      color: #12A8A6;
+      font-style: normal;
+    }
+    .md-head p.md-lead {
+      max-width: 46ch;
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: #466378;
+      margin-top: 10px;
+    }
+    .md-admin-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--md-sblue);
+      background: var(--md-white);
+      color: var(--md-navy);
+      font-size: 12.5px;
+      font-weight: 500;
+      box-shadow: 0 4px 16px rgba(18, 48, 71, .05);
+      transition: border-color .2s ease, color .2s ease, transform .2s ease, background .2s ease;
+      flex-shrink: 0;
+    }
+    .md-admin-btn:hover {
+      border-color: var(--md-turq);
+      color: #0FA6A4;
+      background: #F4FCFF;
+      transform: translateY(-1px);
+    }
+    .md-admin-btn svg { width: 15px; height: 15px; }
+
+    /* Filter chips */
+    .md-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+    .md-chip {
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: #36576E;
+      background: var(--md-white);
+      border: 1px solid var(--md-sblue);
+      transition: background .18s ease, color .18s ease, border-color .18s ease, transform .18s ease;
+    }
+    .md-chip:hover {
+      border-color: var(--md-turq);
+      color: var(--md-navy);
+    }
+    .md-chip.active {
+      background: var(--md-navy);
+      border-color: var(--md-navy);
+      color: var(--md-white);
+    }
+    .md-empty {
+      padding: 32px 24px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, .82);
+      border: 1px dashed var(--md-sblue);
+      color: #4A6A80;
+      font-size: 14px;
+      text-align: center;
+    }
+
+    /* ── 1. Notre Dentiste ── */
+    .dp-card {
+      display: grid;
+      grid-template-columns: minmax(270px, 380px) 1fr;
+      gap: clamp(28px, 4vw, 56px);
+      align-items: center;
+      background: var(--md-white);
+      border: 1px solid var(--md-sblue);
+      border-radius: 26px;
+      padding: clamp(24px, 3.2vw, 42px);
+      box-shadow: 0 22px 60px rgba(18, 48, 71, .07);
+    }
+    .dp-card.no-photo { grid-template-columns: 1fr; }
+    .dp-photo {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      aspect-ratio: 4 / 5;
+      background: linear-gradient(135deg, var(--md-lblue), var(--md-sblue));
+    }
+    .dp-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 74% 18%;
+      display: block;
+    }
+    .dp-kicker {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: #0FA6A4;
+      margin-bottom: 10px;
+    }
+    .dp-name {
+      font-size: clamp(28px, 3.2vw, 40px);
+      font-weight: 500;
+      letter-spacing: -.025em;
+      line-height: 1.14;
+      color: var(--md-navy);
+    }
+    .dp-bio {
+      margin-top: 16px;
+      font-size: 15.5px;
+      line-height: 1.74;
+      color: #3B5A70;
+      max-width: 66ch;
+    }
+    .dp-actions {
+      margin-top: 26px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .dp-primary-btn {
+      background: linear-gradient(135deg, var(--md-turq), #109E9C);
+      color: var(--md-white);
+      border-radius: 999px;
+      padding: 13px 26px;
+      font-size: 14px;
+      font-weight: 500;
+      box-shadow: 0 10px 24px rgba(32, 199, 197, .28);
+      transition: transform .2s ease, opacity .2s ease;
+    }
+    .dp-primary-btn:hover { opacity: .94; transform: translateY(-1px); }
+
+    .dp-pillars {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .dp-pillar {
+      background: var(--md-white);
+      border: 1px solid var(--md-sblue);
+      border-radius: 20px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform .22s var(--ease), border-color .22s ease, box-shadow .22s ease;
+    }
+    .dp-pillar:hover {
+      transform: translateY(-3px);
+      border-color: var(--md-turq);
+      box-shadow: 0 14px 34px rgba(18, 48, 71, .07);
+    }
+    .dp-pillar-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: var(--md-lblue);
+      color: #0FA6A4;
+    }
+    .dp-pillar-icon svg { width: 20px; height: 20px; }
+    .dp-pillar h3 {
+      font-size: 16.5px;
+      font-weight: 600;
+      color: var(--md-navy);
+    }
+    .dp-pillar p {
+      font-size: 14px;
+      line-height: 1.65;
+      color: #466378;
+    }
+
+    /* ── 2. Nos Services ── */
+    .ns-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+    .ns-card {
+      background: var(--md-white);
+      border: 1px solid var(--md-sblue);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform .24s var(--ease), border-color .24s ease, box-shadow .24s ease;
+    }
+    .ns-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--md-turq);
+      box-shadow: 0 18px 40px rgba(18, 48, 71, .09);
+    }
+    .ns-media {
+      position: relative;
+      height: 148px;
+      background: linear-gradient(135deg, var(--md-lblue), #CAEBF7);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+    .ns-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform .5s var(--ease);
+    }
+    .ns-card:hover .ns-media img { transform: scale(1.05); }
+    .ns-icon-fallback {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, .86);
+      color: #0FA6A4;
+      box-shadow: 0 8px 20px rgba(18, 48, 71, .08);
+    }
+    .ns-icon-fallback svg { width: 28px; height: 28px; }
+    .ns-body {
+      padding: 20px 20px 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 8px;
+    }
+    .ns-body h3 {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--md-navy);
+      line-height: 1.3;
+    }
+    .ns-body p {
+      font-size: 13.5px;
+      line-height: 1.58;
+      color: #466378;
+      flex: 1;
+    }
+    .ns-link {
+      margin-top: 10px;
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #0E9A98;
+      border-bottom: 1px solid rgba(32, 199, 197, .42);
+      padding-bottom: 2px;
+      transition: color .2s ease, border-color .2s ease, gap .2s ease;
+    }
+    .ns-link:hover {
+      color: var(--md-navy);
+      border-color: var(--md-navy);
+      gap: 9px;
+    }
+
+    /* ── 3. Nos Produits et Technologies ── */
+    .pt-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .pt-card {
+      background: var(--md-white);
+      border: 1px solid var(--md-sblue);
+      border-radius: 22px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 10px 28px rgba(18, 48, 71, .05);
+      transition: transform .24s var(--ease), border-color .24s ease, box-shadow .24s ease;
+    }
+    .pt-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--md-turq);
+      box-shadow: 0 18px 42px rgba(18, 48, 71, .09);
+    }
+    .pt-img {
+      height: 196px;
+      background: linear-gradient(135deg, var(--md-lblue), #C8EBF8);
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+    }
+    .pt-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .pt-img-placeholder {
+      color: #0FA6A4;
+      display: grid;
+      place-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      text-align: center;
+      padding: 16px;
+    }
+    .pt-img-placeholder svg { width: 34px; height: 34px; opacity: .7; }
+    .pt-cat {
+      position: absolute;
+      inset-inline-start: 14px;
+      top: 14px;
+      background: rgba(18, 48, 71, .86);
+      color: var(--md-white);
+      font-size: 11px;
+      font-weight: 500;
+      padding: 5px 11px;
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+    .pt-body {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .pt-brand {
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: #0FA6A4;
+    }
+    .pt-body h3 {
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--md-navy);
+      line-height: 1.3;
+    }
+    .pt-body p {
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: #466378;
+    }
+    .pt-usage {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid #E2F3FA;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: #264860;
+    }
+    .pt-usage strong {
+      color: var(--md-navy);
+      font-weight: 600;
+    }
+
+    /* ── 4. Nos Partenaires ── */
+    .pr-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 18px;
+    }
+    .pr-card {
+      background: var(--md-white);
+      border: 1px solid var(--md-sblue);
+      border-radius: 20px;
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+      transition: transform .22s var(--ease), border-color .22s ease, box-shadow .22s ease;
+    }
+    .pr-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--md-turq);
+      box-shadow: 0 14px 36px rgba(18, 48, 71, .07);
+    }
+    .pr-logo-box {
+      width: 100%;
+      height: 68px;
+      border-radius: 14px;
+      background: #F4FBFF;
+      border: 1px solid #E0F2FA;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 16px;
+      overflow: hidden;
+    }
+    .pr-logo-box img {
+      max-width: 100%;
+      max-height: 46px;
+      object-fit: contain;
+      display: block;
+    }
+    .pr-monogram {
+      font-size: 14px;
+      font-weight: 600;
+      color: #0E9A98;
+      letter-spacing: .04em;
+    }
+    .pr-card h3 {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--md-navy);
+    }
+    .pr-card p {
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #466378;
+      flex: 1;
+    }
+    .pr-link {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #0FA6A4;
+      border-bottom: 1px solid rgba(32, 199, 197, .42);
+      padding-bottom: 2px;
+    }
+    .pr-link:hover { color: var(--md-navy); border-color: var(--md-navy); }
+
+    /* ── 5. Notre Cabinet Gallery ── */
+    .cg-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .cg-card {
+      background: var(--md-white);
+      border: 1px solid var(--md-sblue);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      text-align: start;
+      transition: transform .24s var(--ease), border-color .24s ease, box-shadow .24s ease;
+    }
+    .cg-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--md-turq);
+      box-shadow: 0 18px 42px rgba(18, 48, 71, .1);
+    }
+    .cg-img-wrap {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background: var(--md-lblue);
+      overflow: hidden;
+    }
+    .cg-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform .5s var(--ease);
+    }
+    .cg-card:hover .cg-img-wrap img { transform: scale(1.05); }
+    .cg-dept-tag {
+      position: absolute;
+      inset-inline-start: 12px;
+      bottom: 12px;
+      background: rgba(18, 48, 71, .86);
+      color: var(--md-white);
+      font-size: 11px;
+      font-weight: 500;
+      padding: 5px 11px;
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+    .cg-body {
+      padding: 18px 20px 20px;
+      display: grid;
+      gap: 6px;
+    }
+    .cg-body h3 {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--md-navy);
+    }
+    .cg-body p {
+      font-size: 13.5px;
+      line-height: 1.52;
+      color: #466378;
+    }
+
+    /* Lightbox */
+    .lb-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(10, 28, 43, .92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .lb-backdrop.open { display: flex; }
+    .lb-frame {
+      position: relative;
+      max-width: 960px;
+      width: 100%;
+      background: var(--md-navy);
+      border: 1px solid rgba(184, 229, 245, .22);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 36px 90px rgba(0, 0, 0, .5);
+    }
+    .lb-img-box {
+      background: #0A1D2B;
+      display: grid;
+      place-items: center;
+      max-height: 68vh;
+      overflow: hidden;
+    }
+    .lb-img-box img {
+      max-width: 100%;
+      max-height: 68vh;
+      width: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .lb-caption {
+      padding: 18px 24px;
+      color: #F4FAFC;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .lb-caption strong {
+      display: block;
+      font-size: 16px;
+      font-weight: 500;
+      color: #FFFFFF;
+    }
+    .lb-caption span {
+      display: block;
+      margin-top: 4px;
+      font-size: 13.5px;
+      color: rgba(223, 245, 255, .78);
+    }
+    .lb-counter {
+      font-size: 12.5px;
+      font-variant-numeric: tabular-nums;
+      color: var(--md-turq);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .lb-close, .lb-prev, .lb-next {
+      position: absolute;
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      background: rgba(18, 48, 71, .84);
+      border: 1px solid rgba(223, 245, 255, .26);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      transition: background .2s ease, border-color .2s ease;
+    }
+    .lb-close:hover, .lb-prev:hover, .lb-next:hover {
+      background: var(--md-turq);
+      border-color: var(--md-turq);
+      color: var(--md-navy);
+    }
+    .lb-close { top: 14px; inset-inline-end: 14px; z-index: 2; }
+    .lb-prev { top: 42%; inset-inline-start: 14px; transform: translateY(-50%); }
+    .lb-next { top: 42%; inset-inline-end: 14px; transform: translateY(-50%); }
+
+    /* Footer admin link */
+    footer.site-foot .f-admin-link {
+      font-size: 12.5px;
+      color: rgba(207, 234, 240, .68);
+      border-bottom: 1px solid rgba(32, 199, 197, .35);
+      padding-bottom: 1px;
+      transition: color .2s ease, border-color .2s ease;
+    }
+    footer.site-foot .f-admin-link:hover {
+      color: var(--md-turq);
+      border-color: var(--md-turq);
+    }
+    .apropos-dentist-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 16px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--acc-bright);
+      border-bottom: 1px solid rgba(52, 209, 191, .38);
+      padding-bottom: 3px;
+      transition: opacity .2s ease;
+    }
+    .apropos-dentist-link:hover { opacity: .8; }
+
+    /* Service detail modal */
+    .svc-detail-modal {
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--md-white);
+      color: var(--md-navy);
+      border-radius: 22px;
+      overflow-x: hidden;
+      position: relative;
+      box-shadow: 0 32px 80px rgba(4, 18, 28, .44);
+    }
+    .svc-detail-media {
+      height: 210px;
+      background: linear-gradient(135deg, var(--md-lblue), var(--md-sblue));
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+    .svc-detail-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .svc-detail-body { padding: 26px 28px 28px; }
+    .svc-detail-body h3 { font-size: 24px; font-weight: 500; color: var(--md-navy); }
+    .svc-detail-body p { margin-top: 10px; font-size: 14.5px; line-height: 1.7; color: #3D5B70; }
+    .svc-detail-actions { margin-top: 22px; display: flex; gap: 10px; flex-wrap: wrap; }
+
+    /* ── Admin Management Modal (CMS) ── */
+    .admin-modal {
+      width: 100%;
+      max-width: 940px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--md-white);
+      color: var(--md-navy);
+      border-radius: 22px;
+      padding: 28px 30px;
+      box-shadow: 0 32px 80px rgba(4, 18, 28, .44);
+      position: relative;
+    }
+    .admin-notice {
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--md-lblue);
+      border: 1px solid var(--md-sblue);
+      font-size: 12.5px;
+      color: #1F4760;
+      line-height: 1.45;
+    }
+    .admin-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #DCEEF6;
+    }
+    .admin-tab {
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: #466378;
+      background: #F3FAFD;
+      border: 1px solid transparent;
+      transition: all .18s ease;
+    }
+    .admin-tab:hover { color: var(--md-navy); background: var(--md-lblue); }
+    .admin-tab.active { background: var(--md-navy); color: var(--md-white); }
+    .admin-panel { display: none; margin-top: 20px; gap: 16px; }
+    .admin-panel.active { display: grid; }
+    .admin-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .admin-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+    .admin-photo-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 14px;
+      border-radius: 14px;
+      background: #F4FBFF;
+      border: 1px solid var(--md-sblue);
+    }
+    .admin-photo-preview {
+      width: 68px;
+      height: 82px;
+      border-radius: 10px;
+      object-fit: cover;
+      object-position: 74% 18%;
+      background: var(--md-lblue);
+      flex-shrink: 0;
+    }
+    .admin-thumb-preview {
+      width: 64px;
+      height: 48px;
+      border-radius: 8px;
+      object-fit: cover;
+      background: var(--md-lblue);
+      flex-shrink: 0;
+      border: 1px solid #CFE8F3;
+    }
+    .admin-file-btn, .admin-sec-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 500;
+      border: 1px solid var(--md-sblue);
+      background: var(--md-white);
+      color: var(--md-navy);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color .2s ease, background .2s ease;
+    }
+    .admin-file-btn:hover, .admin-sec-btn:hover { border-color: var(--md-turq); background: var(--md-lblue); }
+    .admin-danger-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      color: #B42318;
+      background: #FEF3F2;
+      border: 1px solid #FECDCA;
+      cursor: pointer;
+    }
+    .admin-danger-btn:hover { background: #FEE4E2; }
+    .admin-item-card {
+      padding: 15px;
+      border-radius: 14px;
+      background: #F4FBFF;
+      border: 1px solid #CBE8F5;
+      display: grid;
+      gap: 11px;
+    }
+    .admin-item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .admin-item-head label.vis-lbl {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--md-navy);
+    }
+    .admin-item-head input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: #12A8A6;
+      margin: 0;
+      padding: 0;
+    }
+    .admin-footer {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid #DCEEF6;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .admin-saved-msg {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #0E9A98;
+      opacity: 0;
+      transition: opacity .25s ease;
+    }
+    .admin-saved-msg.show { opacity: 1; }
+    .admin-footer-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .admin-save-btn {
+      background: linear-gradient(135deg, var(--md-turq), #109E9C);
+      color: var(--md-white);
+      font-weight: 500;
+      font-size: 13.5px;
+      border-radius: 999px;
+      padding: 11px 24px;
+    }
+    .admin-save-btn:hover { opacity: .92; }
+
+    @media (max-width: 1060px) {
+      .ns-grid { grid-template-columns: repeat(2, 1fr); }
+      .pt-grid, .cg-grid, .dp-pillars { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 820px) {
+      .dp-card { grid-template-columns: 1fr; }
+      .dp-photo { max-width: 340px; }
+      .admin-grid-2, .admin-grid-3 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .ns-grid, .pt-grid, .cg-grid, .dp-pillars { grid-template-columns: 1fr; }
+      .admin-modal { padding: 22px 18px; }
+    }
+
     /* ── Appointment Modal ── */
     .modal-backdrop {
       position: fixed;
@@ -805,18 +1701,20 @@
     }
     .modal {
       width: 100%;
-      max-width: 480px;
+      max-width: 780px;
+      max-height: 92vh;
+      overflow-y: auto;
       background: #FFFFFF;
       color: var(--ink);
       border-radius: 20px;
-      padding: 32px;
+      padding: 30px;
       box-shadow: 0 32px 80px rgba(4, 18, 28, .4);
       position: relative;
     }
     .modal .close-x {
       position: absolute;
       top: 18px;
-      right: 18px;
+      inset-inline-end: 18px;
       width: 36px;
       height: 36px;
       border-radius: 999px;
@@ -830,21 +1728,185 @@
       color: var(--ink);
     }
     .modal h3 {
-      font-size: 26px;
+      font-size: 25px;
       font-weight: 500;
       letter-spacing: -.02em;
       color: var(--ink);
+      padding-inline-end: 40px;
     }
     .modal .m-sub {
       margin-top: 6px;
-      font-size: 14px;
+      font-size: 13.5px;
       color: var(--grey);
       line-height: 1.5;
     }
     .modal form {
       margin-top: 22px;
       display: grid;
-      gap: 14px;
+      grid-template-columns: 1.08fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .modal .m-col {
+      display: grid;
+      gap: 13px;
+    }
+    .cal-box {
+      background: #F4FAFC;
+      border: 1px solid #CBE4EB;
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .cal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+    .cal-month {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--ink);
+      text-transform: capitalize;
+    }
+    .cal-nav {
+      display: inline-flex;
+      gap: 4px;
+    }
+    .cal-nav button {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      color: var(--ink);
+      border: 1px solid #CBE4EB;
+      background: #FFFFFF;
+      transition: background .2s ease, border-color .2s ease, color .2s ease, opacity .2s ease;
+    }
+    .cal-nav button:hover:not(:disabled) {
+      background: var(--ice);
+      border-color: var(--acc);
+      color: var(--acc);
+    }
+    .cal-nav button:disabled {
+      opacity: .35;
+      cursor: not-allowed;
+    }
+    html[dir="rtl"] .cal-nav svg {
+      transform: scaleX(-1);
+    }
+    .cal-dow,
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      text-align: center;
+    }
+    .cal-dow {
+      margin-bottom: 6px;
+    }
+    .cal-dow span {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--grey);
+      padding: 2px 0;
+    }
+    .cal-day {
+      height: 34px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+      transition: background .18s ease, color .18s ease, border-color .18s ease;
+    }
+    .cal-day:hover:not(:disabled):not(.selected) {
+      background: #DFF1F6;
+    }
+    .cal-day.today:not(.selected) {
+      border: 1.5px solid var(--acc);
+      color: var(--acc);
+      font-weight: 600;
+    }
+    .cal-day.selected {
+      background: linear-gradient(135deg, #17B8C5, #0D9488);
+      color: #FFFFFF;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(13, 148, 136, .28);
+    }
+    .cal-day:disabled {
+      color: rgba(74, 103, 120, .36);
+      cursor: not-allowed;
+    }
+    .cal-empty {
+      height: 34px;
+    }
+    .slots-wrap {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid #D7EBF0;
+    }
+    .slots-label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--grey);
+      margin-bottom: 8px;
+    }
+    .slots-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    .slot-btn {
+      padding: 7px 4px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      background: #FFFFFF;
+      border: 1px solid #CBE4EB;
+      color: var(--ink);
+      direction: ltr;
+      transition: background .18s ease, border-color .18s ease, color .18s ease;
+    }
+    .slot-btn:hover:not(.selected) {
+      border-color: var(--acc);
+      color: var(--acc);
+    }
+    .slot-btn.selected {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+    }
+    .cal-note {
+      margin-top: 10px;
+      font-size: 11.5px;
+      color: var(--grey);
+      line-height: 1.4;
+    }
+    .cal-picked {
+      margin-top: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #0D7A74;
+    }
+    @media (max-width: 720px) {
+      .modal {
+        max-width: 480px;
+        padding: 24px 20px;
+      }
+      .modal form {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+      .slots-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
     }
     .modal label {
       display: grid;
@@ -870,7 +1932,7 @@
       outline: none;
     }
     .modal .submit-btn {
-      margin-top: 6px;
+      margin-top: 4px;
       background: linear-gradient(135deg, #17B8C5, #0D9488);
       color: #FFFFFF;
       font-weight: 500;
@@ -884,6 +1946,7 @@
       font-size: 12.5px;
       color: #B42318;
       display: none;
+      line-height: 1.4;
     }
     .modal .m-done {
       display: none;
@@ -901,9 +1964,90 @@
       color: #0D7A74;
       margin-bottom: 4px;
     }
+    .modal .m-done-meta {
+      display: block;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #BCE9E6;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* ── Floating WhatsApp Button ── */
+    .wa-float {
+      position: fixed;
+      inset-inline-end: 24px;
+      bottom: 24px;
+      z-index: 60;
+      width: 56px;
+      height: 56px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #25D366, #128C7E);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, .28);
+      box-shadow: 0 12px 30px rgba(7, 26, 38, .32), 0 2px 8px rgba(18, 140, 126, .28);
+      transition: transform .24s var(--ease), box-shadow .24s var(--ease);
+    }
+    .wa-float:hover {
+      transform: translateY(-2px) scale(1.04);
+      box-shadow: 0 16px 36px rgba(7, 26, 38, .38), 0 4px 12px rgba(18, 140, 126, .36);
+    }
+    .wa-float:active {
+      transform: translateY(0) scale(.98);
+    }
+    .wa-float svg {
+      width: 28px;
+      height: 28px;
+      display: block;
+    }
+    .wa-float .wa-tip {
+      position: absolute;
+      inset-inline-end: calc(100% + 12px);
+      top: 50%;
+      transform: translateY(-50%) translateX(4px);
+      background: rgba(7, 26, 38, .92);
+      border: 1px solid rgba(207, 234, 240, .2);
+      color: var(--lt);
+      font-size: 12.5px;
+      font-weight: 500;
+      line-height: 1;
+      padding: 9px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 10px 24px rgba(4, 18, 28, .28);
+      transition: opacity .22s ease, transform .22s var(--ease);
+    }
+    html[dir="rtl"] .wa-float .wa-tip {
+      transform: translateY(-50%) translateX(-4px);
+    }
+    .wa-float:hover .wa-tip,
+    .wa-float:focus-visible .wa-tip {
+      opacity: 1;
+      transform: translateY(-50%) translateX(0);
+    }
 
     /* ── Small screens ── */
     @media (max-width: 820px), (orientation: portrait) {
+      .wa-float {
+        width: 50px;
+        height: 50px;
+        inset-inline-end: 18px;
+        bottom: 18px;
+      }
+      .wa-float svg {
+        width: 25px;
+        height: 25px;
+      }
+      .wa-float .wa-tip {
+        display: none;
+      }
       :root {
         --u: calc(100vw / 760);
       }
@@ -911,17 +2055,20 @@
       nav.pill {
         top: 12px;
         font-size: 11px;
-        padding: 4px 4px 4px 10px;
+        padding: 4px;
+        padding-inline-start: 10px;
         gap: 2px;
-        max-width: calc(100vw - 16px);
+        max-width: calc(100vw - 12px);
       }
       nav.pill .brand {
-        margin-right: 6px;
+        margin-inline-end: 4px;
         font-size: 12px;
       }
       nav.pill .brand svg { width: 18px; height: 18px; }
-      nav.pill a.nl { padding: 6px 6px; }
-      nav.pill button.q { padding: 7px 10px; margin-left: 3px; font-size: 11px; }
+      nav.pill a.nl { padding: 6px 5px; }
+      nav.pill .lang-switch { margin-inline-start: 3px; }
+      nav.pill .lang-switch button { padding: 3px 6px; font-size: 10px; }
+      nav.pill button.q { padding: 7px 10px; margin-inline-start: 3px; font-size: 11px; }
 
       .scrimL { display: none; }
       .scrimM { display: block; }
@@ -978,10 +2125,10 @@
         padding: 20px 18px;
       }
       #apropos .stats > div + div {
-        border-left: 0;
+        border-inline-start: 0;
       }
       #apropos .stats > div:nth-child(2n) {
-        border-left: 1px solid rgba(191, 227, 240, .18);
+        border-inline-start: 1px solid rgba(191, 227, 240, .18);
       }
       #apropos .stats > div:nth-child(n+3) {
         border-top: 1px solid rgba(191, 227, 240, .18);
@@ -1039,7 +2186,7 @@
         position: relative;
         top: 0;
         height: 32vh;
-        margin-left: 0;
+        margin-inline-start: 0;
         width: 100%;
       }
       #parcours .stage {
@@ -1053,18 +2200,18 @@
 
       #cabinet .img { background-position: 68% 40%; }
       #cabinet .band-copy {
-        left: 6vw;
-        right: 6vw;
+        inset-inline-start: 6vw;
+        inset-inline-end: 6vw;
         bottom: 18vh;
       }
       #cabinet h2 { font-size: max(34px, calc(82 * var(--u))); }
       #cabinet .band-btn { font-size: 13px; padding: 11px 20px; }
       #cabinet .band-meta { font-size: 12px; }
       #cabinet .st {
-        left: 6vw;
-        right: auto;
+        inset-inline-start: 6vw;
+        inset-inline-end: auto;
         bottom: 7vh;
-        text-align: left;
+        text-align: start;
       }
       #cabinet .st b { font-size: 26px; }
       #cabinet .st span { font-size: 10px; }
@@ -1078,12 +2225,88 @@
 
     @media (max-width: 480px) {
       nav.pill .brand span { display: none; }
-      nav.pill a.nl { padding: 6px 5px; font-size: 10.5px; }
+      nav.pill a.nl { padding: 5px 3.5px; font-size: 9.5px; }
+      nav.pill .lang-switch button { padding: 3px 4px; font-size: 9px; }
+      nav.pill button.q { padding: 6px 7px; font-size: 9.5px; }
+    }
+
+    /* ── Arabic / RTL Typography & Mirroring ── */
+    html[lang="ar"] body {
+      font-family: 'IBM Plex Sans Arabic', 'Inter Tight', system-ui, sans-serif;
+    }
+    html[lang="ar"] .eyebrow,
+    html[lang="ar"] .copy .kicker,
+    html[lang="ar"] #apropos .stats span,
+    html[lang="ar"] #services .txt h3,
+    html[lang="ar"] #services .txt .more,
+    html[lang="ar"] #parcours .stage li,
+    html[lang="ar"] #parcours .pcard .cap,
+    html[lang="ar"] #cabinet h2,
+    html[lang="ar"] #cabinet .band-meta,
+    html[lang="ar"] #cabinet .st span {
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    html[lang="ar"] .copy h1.split,
+    html[lang="ar"] #apropos h2,
+    html[lang="ar"] #parcours .intro h2,
+    html[lang="ar"] #parcours .stage h3,
+    html[lang="ar"] .modal h3,
+    html[lang="ar"] nav.pill .brand {
+      letter-spacing: 0;
+    }
+    html[lang="ar"] .ln {
+      padding-bottom: .18em;
+      margin-bottom: -.12em;
+    }
+    html[lang="ar"] .copy {
+      direction: rtl;
+      text-align: right;
+    }
+    html[lang="ar"] .copy h1.split {
+      line-height: 1.24;
+    }
+    html[lang="ar"] #apropos h2,
+    html[lang="ar"] #parcours .intro h2,
+    html[lang="ar"] #parcours .stage h3 {
+      line-height: 1.25;
+    }
+    html[lang="ar"] #services .txt {
+      direction: rtl;
+      text-align: right;
+    }
+    html[lang="ar"] #services .txt h3 {
+      line-height: 1.22;
+      min-height: 2.44em;
+    }
+    html[lang="ar"] #services .txt .val,
+    html[lang="ar"] #apropos .stats b,
+    html[lang="ar"] #cabinet .st b {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+    }
+    html[lang="ar"] #parcours .pcard .lay.wipe {
+      clip-path: inset(0 100% 0 0);
+    }
+    html[lang="ar"] #parcours .pcard .lay.wipe.go {
+      clip-path: inset(0 0 0 0);
+    }
+    html[lang="ar"] #cabinet .shade {
+      background:
+        linear-gradient(270deg, rgba(6, 30, 44, .76) 0%, rgba(9, 48, 66, .42) 55%, rgba(13, 148, 136, .18) 100%),
+        linear-gradient(0deg, rgba(6, 26, 38, .82) 0%, rgba(6, 26, 38, .28) 48%, rgba(6, 26, 38, .08) 100%);
+    }
+    html[lang="ar"] #cabinet h2 {
+      line-height: 1.16;
+    }
+    html[lang="ar"] #services .txt h3.ar-settle {
+      transition: opacity .35s var(--ease), filter .35s var(--ease);
     }
 
     /* ── Reduced motion ── */
     @media (prefers-reduced-motion: reduce) {
-      .ch, .fadeup, .ln > span {
+      .ch, .wd, .fadeup, .ln > span {
         opacity: 1 !important;
         filter: none !important;
         transform: none !important;
@@ -1096,8 +2319,8 @@
   </style>
 </head>
 <body>
-  <nav class="pill" aria-label="Navigation principale">
-    <a class="brand" href="#accueil" aria-label="MediDental accueil">
+  <nav class="pill" aria-label="Navigation principale" data-i18n-aria="nav.aria">
+    <a class="brand" href="#accueil" aria-label="MediDental accueil" data-i18n-aria="nav.brandAria">
       <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <defs>
           <linearGradient id="mdGrad" x1="2" y1="2" x2="26" y2="26" gradientUnits="userSpaceOnUse">
@@ -1110,16 +2333,21 @@
       </svg>
       <span>MediDental</span>
     </a>
-    <a class="nl" href="#accueil">Accueil</a>
-    <a class="nl" href="#services">Services</a>
-    <a class="nl" href="#apropos">À propos</a>
-    <a class="nl" href="#cabinet">Notre cabinet</a>
-    <button class="q" type="button" data-open-booking>Rendez-vous</button>
+    <a class="nl" href="#accueil" data-i18n="nav.home">Accueil</a>
+    <a class="nl" href="#services" data-i18n="nav.services">Services</a>
+    <a class="nl" href="#apropos" data-i18n="nav.about">À propos</a>
+    <a class="nl" href="#cabinet" data-i18n="nav.clinic">Notre cabinet</a>
+    <div class="lang-switch" role="group" aria-label="Choisir la langue" data-i18n-aria="nav.langAria">
+      <button type="button" data-lang="fr" class="active" aria-pressed="true">FR</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      <button type="button" data-lang="ar" aria-pressed="false">عربي</button>
+    </div>
+    <button class="q" type="button" data-open-booking data-i18n="nav.cta">Rendez-vous</button>
   </nav>
 
   <main>
     <!-- Accueil / Hero -->
-    <section id="accueil" aria-label="Présentation MediDental">
+    <section id="accueil" aria-label="Présentation MediDental" data-i18n-aria="heroSectionAria">
       <div class="stick">
         <div class="media">
           <img
@@ -1134,24 +2362,24 @@
         <div class="scrimM" aria-hidden="true"></div>
 
         <div class="copy copyA" id="copyA">
-          <span class="kicker fadeup">Clinique dentaire moderne</span>
-          <p class="s fadeup">Soins dentaires de précision et esthétique du sourire. Des technologies numériques douces au service de votre confort et de votre confiance.</p>
+          <span class="kicker fadeup" data-i18n="heroA.kicker">Clinique dentaire moderne</span>
+          <p class="s fadeup" data-i18n="heroA.desc">Soins dentaires de précision et esthétique du sourire. Des technologies numériques douces au service de votre confort et de votre confiance.</p>
           <h1 class="split">
-            <span class="l1">Un sourire sain</span>
-            <span class="l2">et lumineux —</span>
+            <span class="l1" data-i18n="heroA.l1">Un sourire sain</span>
+            <span class="l2" data-i18n="heroA.l2">et lumineux —</span>
           </h1>
         </div>
 
         <div class="copy copyB" id="copyB">
-          <span class="kicker fadeup">Approche humaine &amp; médicale</span>
-          <p class="s fadeup">De la première consultation au suivi personnalisé, notre équipe vous accompagne avec douceur, transparence et excellence clinique.</p>
+          <span class="kicker fadeup" data-i18n="heroB.kicker">Approche humaine &amp; médicale</span>
+          <p class="s fadeup" data-i18n="heroB.desc">De la première consultation au suivi personnalisé, notre équipe vous accompagne avec douceur, transparence et excellence clinique.</p>
           <h1 class="split">
-            <span class="l1">— pensé pour</span>
-            <span class="l2">durer chaque jour.</span>
+            <span class="l1" data-i18n="heroB.l1">— pensé pour</span>
+            <span class="l2" data-i18n="heroB.l2">durer chaque jour.</span>
           </h1>
           <div class="cta fadeup">
-            <button class="btn" type="button" data-open-booking>Prendre rendez-vous</button>
-            <a class="lnk" href="#services">Découvrir nos soins</a>
+            <button class="btn" type="button" data-open-booking data-i18n="heroB.cta">Prendre rendez-vous</button>
+            <a class="lnk" href="#services" data-i18n="heroB.link">Découvrir nos soins</a>
           </div>
         </div>
 
@@ -1160,32 +2388,71 @@
     </section>
 
     <!-- À propos / Proof -->
-    <section id="apropos" aria-label="À propos de MediDental">
+    <section id="apropos" aria-label="À propos de MediDental" data-i18n-aria="about.sectionAria">
       <div class="top">
         <h2 class="rv">
-          <span class="ln"><span>Des soins maîtrisés,</span></span>
-          <span class="ln"><span class="dim">prouvés au <em class="ac">quotidien.</em></span></span>
+          <span class="ln"><span data-i18n="about.h1">Des soins maîtrisés,</span></span>
+          <span class="ln"><span class="dim" data-i18n-html="about.h2">prouvés au <em class="ac">quotidien.</em></span></span>
         </h2>
-        <p class="fadeup">Depuis plus de 18 ans, MediDental réunit chirurgie implantaire, orthodontie invisible et esthétique dentaire sous un même toit. Chaque plan de traitement est clair, chiffré et adapté à votre rythme.</p>
+        <p class="fadeup" data-i18n="about.desc">Depuis plus de 18 ans, MediDental réunit chirurgie implantaire, orthodontie invisible et esthétique dentaire sous un même toit. Chaque plan de traitement est clair, chiffré et adapté à votre rythme.</p>
       </div>
       <div class="stats">
-        <div class="fadeup"><b>8 500+</b><span>Patients suivis</span></div>
-        <div class="fadeup"><b>18 ans</b><span>D'expertise clinique</span></div>
-        <div class="fadeup"><b>99 %</b><span>Taux de satisfaction</span></div>
-        <div class="fadeup"><b>4,9 / 5</b><span>Avis vérifiés</span></div>
+        <div class="fadeup"><b data-i18n="stats.v1">8 500+</b><span data-i18n="stats.l1">Patients suivis</span></div>
+        <div class="fadeup"><b data-i18n="stats.v2">18 ans</b><span data-i18n="stats.l2">D'expertise clinique</span></div>
+        <div class="fadeup"><b data-i18n="stats.v3">99 %</b><span data-i18n="stats.l3">Taux de satisfaction</span></div>
+        <div class="fadeup"><b data-i18n="stats.v4">4,9 / 5</b><span data-i18n="stats.l4">Avis vérifiés</span></div>
+      </div>
+      <a class="apropos-dentist-link fadeup" href="#dentiste" data-i18n="dentist.discoverLink">Découvrir notre dentiste →</a>
+    </section>
+
+    <!-- 1. Notre Dentiste -->
+    <section id="dentiste" class="md-sec bg-lblue" aria-label="Votre dentiste, à votre écoute">
+      <div class="md-inner">
+        <div class="md-head">
+          <div>
+            <span class="md-eyebrow">MediDental · Notre Dentiste</span>
+            <h2 id="dentistSectionTitle">Votre dentiste, à votre écoute.</h2>
+          </div>
+          <button type="button" class="md-admin-btn" data-open-admin>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 20h9" />
+              <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5Z" />
+            </svg>
+            <span>Gérer le contenu</span>
+          </button>
+        </div>
+        <div id="dentistRoot"></div>
+      </div>
+    </section>
+
+    <!-- 2. Nos Services -->
+    <section id="nos-services" class="md-sec bg-white" aria-label="Nos Services">
+      <div class="md-inner">
+        <div class="md-head">
+          <div>
+            <span class="md-eyebrow">MediDental · Soins &amp; Traitements</span>
+            <h2 id="servicesSectionTitle">Nos Services</h2>
+            <p class="md-lead" id="servicesSectionSub">Des soins adaptés à chaque sourire, réalisés avec douceur et transparence.</p>
+          </div>
+          <button type="button" class="md-admin-btn" data-open-admin="services">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            <span>Gérer les services</span>
+          </button>
+        </div>
+        <div class="ns-grid" id="clinicServicesGrid"></div>
       </div>
     </section>
 
     <!-- Services / Pinned 3D Gallery -->
-    <section id="services" aria-label="Nos soins dentaires">
+    <section id="services" aria-label="Nos soins dentaires" data-i18n-aria="servicesSection.sectionAria">
       <div class="stick">
         <div class="track" id="gTrack"></div>
-        <button class="arrow prev" id="gPrev" type="button" aria-label="Soin précédent">
+        <button class="arrow prev" id="gPrev" type="button" aria-label="Soin précédent" data-i18n-aria="servicesSection.prevAria">
           <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12.5 4 6.5 10l6 6" />
           </svg>
         </button>
-        <button class="arrow next" id="gNext" type="button" aria-label="Soin suivant">
+        <button class="arrow next" id="gNext" type="button" aria-label="Soin suivant" data-i18n-aria="servicesSection.nextAria">
           <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
             <path d="M7.5 4l6 6-6 6" />
           </svg>
@@ -1195,13 +2462,13 @@
     </section>
 
     <!-- Parcours / 4-Stage Process -->
-    <section id="parcours" aria-label="Notre parcours patient">
+    <section id="parcours" aria-label="Notre parcours patient" data-i18n-aria="process.sectionAria">
       <div class="intro">
         <h2 class="rv">
-          <span class="ln"><span>De la première écoute,</span></span>
-          <span class="ln"><span class="dim">étape après <em class="ac">étape en douceur.</em></span></span>
+          <span class="ln"><span data-i18n="process.h1">De la première écoute,</span></span>
+          <span class="ln"><span class="dim" data-i18n-html="process.h2">étape après <em class="ac">étape en douceur.</em></span></span>
         </h2>
-        <p class="fadeup">Tout est pensé et réalisé au sein du cabinet, afin que chaque étape soit suivie par la même équipe médicale qui veille sur votre sourire.</p>
+        <p class="fadeup" data-i18n="process.desc">Tout est pensé et réalisé au sein du cabinet, afin que chaque étape soit suivie par la même équipe médicale qui veille sur votre sourire.</p>
       </div>
       <div class="proc">
         <div class="stages" id="stages"></div>
@@ -1213,25 +2480,81 @@
       </div>
     </section>
 
+    <!-- 3. Nos Produits et Technologies -->
+    <section id="technologies" class="md-sec bg-lblue" aria-label="Nos Produits et Technologies">
+      <div class="md-inner">
+        <div class="md-head">
+          <div>
+            <span class="md-eyebrow">MediDental · Innovation Clinique</span>
+            <h2 id="techSectionTitle">Nos Produits et Technologies</h2>
+            <p class="md-lead" id="techSectionSub">Les matériaux, instruments et équipements utilisés au quotidien dans notre cabinet.</p>
+          </div>
+          <button type="button" class="md-admin-btn" data-open-admin="products">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            <span>Gérer les équipements</span>
+          </button>
+        </div>
+        <div class="md-filters" id="techFilters" role="tablist" aria-label="Catégories de produits et technologies"></div>
+        <div class="pt-grid" id="techGrid"></div>
+      </div>
+    </section>
+
+    <!-- 4. Nos Partenaires -->
+    <section id="partenaires" class="md-sec bg-white" aria-label="Nos Partenaires">
+      <div class="md-inner">
+        <div class="md-head">
+          <div>
+            <span class="md-eyebrow">MediDental · Collaborations</span>
+            <h2 id="partnersSectionTitle">Nos Partenaires</h2>
+            <p class="md-lead" id="partnersSectionSub">Les laboratoires, fournisseurs et partenaires qui accompagnent notre exigence qualité.</p>
+          </div>
+          <button type="button" class="md-admin-btn" data-open-admin="partners">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            <span>Gérer les partenaires</span>
+          </button>
+        </div>
+        <div class="pr-grid" id="partnersGrid"></div>
+      </div>
+    </section>
+
+    <!-- 5. Notre Cabinet (Galerie par espace + Lightbox) -->
+    <section id="notre-cabinet" class="md-sec bg-soft" aria-label="Notre Cabinet">
+      <div class="md-inner">
+        <div class="md-head">
+          <div>
+            <span class="md-eyebrow">MediDental · Visite du Cabinet</span>
+            <h2 id="gallerySectionTitle">Notre Cabinet</h2>
+            <p class="md-lead" id="gallerySectionSub">Découvrez nos espaces pensés pour votre sérénité, votre confort et votre sécurité.</p>
+          </div>
+          <button type="button" class="md-admin-btn" data-open-admin="gallery">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            <span>Gérer la galerie</span>
+          </button>
+        </div>
+        <div class="md-filters" id="clinicFilters" role="tablist" aria-label="Espaces du cabinet"></div>
+        <div class="cg-grid" id="clinicGalleryGrid"></div>
+      </div>
+    </section>
+
     <!-- Strip & Notre cabinet Band -->
     <div class="strip" aria-hidden="true"></div>
-    <section id="cabinet" aria-label="Notre cabinet MediDental">
+    <section id="cabinet" aria-label="Notre cabinet MediDental" data-i18n-aria="band.sectionAria">
       <div class="img" id="bandImg"></div>
       <div class="shade" aria-hidden="true"></div>
       <div class="wash" id="bandWash" aria-hidden="true"></div>
       <div class="band-copy">
         <h2 class="rv">
-          <span class="ln"><span>MediDental</span></span>
-          <span class="ln"><span>L'excellence du sourire</span></span>
+          <span class="ln"><span data-i18n="band.h1">MediDental</span></span>
+          <span class="ln"><span data-i18n="band.h2">L'excellence du sourire</span></span>
         </h2>
         <div class="band-actions fadeup">
-          <button class="band-btn" type="button" data-open-booking>Prendre rendez-vous</button>
-          <span class="band-meta">Lun – Sam · 08h30 – 19h00 · Urgences prioritaires</span>
+          <button class="band-btn" type="button" data-open-booking data-i18n="band.cta">Prendre rendez-vous</button>
+          <span class="band-meta" data-i18n="band.meta">Lun – Sam · 08h30 – 19h00 · Urgences prioritaires</span>
         </div>
       </div>
       <div class="st fadeup">
-        <b>8 500+</b>
-        <span>Patients accompagnés</span>
+        <b data-i18n="band.statVal">8 500+</b>
+        <span data-i18n="band.statLabel">Patients accompagnés</span>
       </div>
     </section>
   </main>
@@ -1245,55 +2568,236 @@
       MediDental
     </a>
     <div class="f-links">
-      <a href="#accueil">Accueil</a>
-      <a href="#services">Services</a>
-      <a href="#apropos">À propos</a>
-      <a href="#cabinet">Notre cabinet</a>
+      <a href="#accueil" data-i18n="nav.home">Accueil</a>
+      <a href="#dentiste">Notre Dentiste</a>
+      <a href="#nos-services">Nos Services</a>
+      <a href="#technologies">Technologies</a>
+      <a href="#partenaires">Partenaires</a>
+      <a href="#notre-cabinet">Notre Cabinet</a>
+      <button type="button" class="f-admin-link" data-open-admin="dentist">Administration</button>
     </div>
-    <span>© 2026 MediDental. Tous droits réservés.</span>
+    <span data-i18n="footer.copy">© 2026 MediDental. Tous droits réservés.</span>
   </footer>
 
   <!-- Booking Modal -->
   <div class="modal-backdrop" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="bookingTitle">
-    <div class="modal">
-      <button class="close-x" type="button" id="closeBooking" aria-label="Fermer">
+    <div class="modal" data-lenis-prevent>
+      <button class="close-x" type="button" id="closeBooking" aria-label="Fermer" data-i18n-aria="modal.closeAria">
         <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
           <path d="M5 5l10 10M15 5L5 15" />
         </svg>
       </button>
-      <h3 id="bookingTitle">Prendre rendez-vous</h3>
-      <p class="m-sub">Laissez-nous vos coordonnées et le motif de votre visite. Notre équipe vous recontacte sous 24 heures ouvrées.</p>
+      <h3 id="bookingTitle" data-i18n="modal.title">Prendre rendez-vous</h3>
+      <p class="m-sub" data-i18n="modal.subtitle">Choisissez une date et un créneau ci-dessous, puis laissez-nous vos coordonnées. Notre équipe confirme sous 24 heures ouvrées.</p>
       <form id="bookingForm" novalidate>
-        <label>
-          Nom complet
-          <input type="text" id="bName" placeholder="Ex. Claire Laurent" required />
-        </label>
-        <label>
-          Téléphone ou e-mail
-          <input type="text" id="bContact" placeholder="claire@exemple.fr ou +33 6 00 00 00 00" required />
-        </label>
-        <label>
-          Type de consultation
-          <select id="bService">
-            <option value="Bilan préventif &amp; hygiène">Bilan préventif &amp; hygiène</option>
-            <option value="Implantologie &amp; 3D">Implantologie &amp; 3D</option>
-            <option value="Esthétique du sourire">Esthétique du sourire</option>
-            <option value="Orthodontie invisible">Orthodontie invisible</option>
-          </select>
-        </label>
-        <label>
-          Message (optionnel)
-          <textarea id="bMsg" rows="2" placeholder="Préférence d'horaire ou question médicale..."></textarea>
-        </label>
-        <div class="m-err" id="bErr">Veuillez renseigner votre nom et un contact valide (e-mail ou téléphone).</div>
-        <button class="submit-btn" type="submit">Envoyer ma demande</button>
+        <div class="m-col">
+          <div class="cal-box" aria-label="Calendrier de rendez-vous" data-i18n-aria="modal.calAria">
+            <div class="cal-head">
+              <span class="cal-month" id="calMonth"></span>
+              <div class="cal-nav">
+                <button type="button" id="calPrev" aria-label="Mois précédent" data-i18n-aria="modal.calPrev">
+                  <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 4.5L7 10l5.5 5.5" /></svg>
+                </button>
+                <button type="button" id="calNext" aria-label="Mois suivant" data-i18n-aria="modal.calNext">
+                  <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 4.5L13 10l-5.5 5.5" /></svg>
+                </button>
+              </div>
+            </div>
+            <div class="cal-dow" id="calDow"></div>
+            <div class="cal-grid" id="calGrid"></div>
+            <div class="slots-wrap">
+              <span class="slots-label" data-i18n="modal.slotsLabel">Créneaux disponibles</span>
+              <div class="slots-grid" id="calSlots"></div>
+            </div>
+            <div class="cal-picked" id="calPicked"></div>
+            <div class="cal-note" data-i18n="modal.calNote">Ouvert du lundi au samedi · Fermé le dimanche</div>
+          </div>
+        </div>
+        <div class="m-col">
+          <label>
+            <span data-i18n="modal.nameLabel">Nom complet</span>
+            <input type="text" id="bName" placeholder="Ex. Claire Laurent" data-i18n-placeholder="modal.namePh" required />
+          </label>
+          <label>
+            <span data-i18n="modal.contactLabel">Téléphone ou e-mail</span>
+            <input type="text" id="bContact" placeholder="claire@exemple.fr ou +33 6 00 00 00 00" data-i18n-placeholder="modal.contactPh" required />
+          </label>
+          <label>
+            <span data-i18n="modal.serviceLabel">Type de consultation</span>
+            <select id="bService">
+              <option value="hygiene" data-i18n="modal.opt1">Bilan préventif &amp; hygiène</option>
+              <option value="implants" data-i18n="modal.opt2">Implantologie &amp; 3D</option>
+              <option value="cosmetic" data-i18n="modal.opt3">Esthétique du sourire</option>
+              <option value="orthodontics" data-i18n="modal.opt4">Orthodontie invisible</option>
+            </select>
+          </label>
+          <label>
+            <span data-i18n="modal.msgLabel">Message (optionnel)</span>
+            <textarea id="bMsg" rows="2" placeholder="Préférence d'horaire ou question médicale..." data-i18n-placeholder="modal.msgPh"></textarea>
+          </label>
+          <div class="m-err" id="bErr" data-i18n="modal.err">Veuillez choisir une date, un créneau, votre nom et un contact valide.</div>
+          <button class="submit-btn" type="submit" data-i18n="modal.submit">Envoyer ma demande</button>
+        </div>
       </form>
       <div class="m-done" id="bDone">
-        <strong>Demande enregistrée</strong>
-        Merci ! Notre secrétariat MediDental vous recontactera très prochainement pour confirmer votre créneau.
+        <strong data-i18n="modal.doneTitle">Demande enregistrée</strong>
+        <span data-i18n="modal.doneText">Merci ! Notre secrétariat MediDental vous recontactera très prochainement pour confirmer votre créneau.</span>
+        <span class="m-done-meta" id="bDoneMeta"></span>
       </div>
     </div>
   </div>
+
+  <!-- Service Detail Modal -->
+  <div class="modal-backdrop" id="serviceDetailModal" role="dialog" aria-modal="true" aria-labelledby="svcDetailTitle">
+    <div class="svc-detail-modal" data-lenis-prevent>
+      <button class="close-x" type="button" id="closeSvcDetail" aria-label="Fermer">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 5l10 10M15 5L5 15"/></svg>
+      </button>
+      <div class="svc-detail-media" id="svcDetailMedia"></div>
+      <div class="svc-detail-body">
+        <h3 id="svcDetailTitle"></h3>
+        <p id="svcDetailDesc"></p>
+        <div class="svc-detail-actions">
+          <button type="button" class="dp-primary-btn" id="svcDetailBook">Prendre rendez-vous</button>
+          <button type="button" class="admin-sec-btn" id="svcDetailCloseBtn">Fermer</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Clinic Gallery Lightbox -->
+  <div class="lb-backdrop" id="galleryLightbox" role="dialog" aria-modal="true" aria-label="Aperçu photo du cabinet">
+    <div class="lb-frame">
+      <button type="button" class="lb-close" id="lbClose" aria-label="Fermer">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 5l10 10M15 5L5 15"/></svg>
+      </button>
+      <button type="button" class="lb-prev" id="lbPrev" aria-label="Photo précédente">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 4.5L7 10l5.5 5.5"/></svg>
+      </button>
+      <button type="button" class="lb-next" id="lbNext" aria-label="Photo suivante">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 4.5L13 10l-5.5 5.5"/></svg>
+      </button>
+      <div class="lb-img-box"><img id="lbImg" src="" alt="" /></div>
+      <div class="lb-caption">
+        <div>
+          <strong id="lbTitle"></strong>
+          <span id="lbDesc"></span>
+        </div>
+        <div class="lb-counter" id="lbCounter"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Extended Admin CMS Modal -->
+  <div class="modal-backdrop" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+    <div class="admin-modal modal" data-lenis-prevent>
+      <button class="close-x" type="button" id="closeAdmin" aria-label="Fermer">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 5l10 10M15 5L5 15"/></svg>
+      </button>
+      <h3 id="adminTitle">Administration — Contenu MediDental</h3>
+      <p class="m-sub">Gérez librement le profil du dentiste, les services, les produits et technologies, les partenaires et la galerie Notre Cabinet.</p>
+      <div class="admin-notice">Les modifications sont enregistrées localement dans ce navigateur (sans Firebase). Le système de réservation, le calendrier et les créneaux horaires restent inchangés.</div>
+
+      <div class="admin-tabs" role="tablist">
+        <button type="button" class="admin-tab active" data-admin-tab="dentist">Dentiste</button>
+        <button type="button" class="admin-tab" data-admin-tab="services">Services</button>
+        <button type="button" class="admin-tab" data-admin-tab="products">Produits &amp; Tech</button>
+        <button type="button" class="admin-tab" data-admin-tab="partners">Partenaires</button>
+        <button type="button" class="admin-tab" data-admin-tab="gallery">Notre Cabinet</button>
+      </div>
+
+      <!-- Tab: Dentist -->
+      <div class="admin-panel active" id="adminPanelDentist">
+        <label><span>Titre de la section</span><input type="text" id="admDentistSectionTitle" /></label>
+        <div class="admin-photo-row">
+          <img id="admPhotoPreview" class="admin-photo-preview" src="/src/assets/images/hero_dentist_1798332035213.jpg" alt="" />
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <label class="admin-file-btn">
+              <span>Importer une photo</span>
+              <input type="file" id="admPhotoInput" accept="image/*" hidden />
+            </label>
+            <button type="button" class="admin-sec-btn" id="admPhotoReset">Photo par défaut</button>
+          </div>
+        </div>
+        <label><span>Nom complet du dentiste</span><input type="text" id="admName" /></label>
+        <label><span>Description personnelle et professionnelle</span><textarea id="admBio" rows="3"></textarea></label>
+        <label><span>Approche de soin envers les patients</span><textarea id="admApproach" rows="2"></textarea></label>
+        <label><span>Expérience et philosophie professionnelle</span><textarea id="admPhilosophy" rows="2"></textarea></label>
+        <label><span>Engagement envers le confort et la qualité</span><textarea id="admCommitment" rows="2"></textarea></label>
+        <label style="display:inline-flex;align-items:center;gap:8px;cursor:pointer;">
+          <input type="checkbox" id="admDentistVisible" style="width:17px;height:17px;accent-color:#12A8A6;margin:0;padding:0;" />
+          <span>Afficher la section publiquement</span>
+        </label>
+      </div>
+
+      <!-- Tab: Services -->
+      <div class="admin-panel" id="adminPanelServices">
+        <div class="admin-grid-2">
+          <label><span>Titre de la section</span><input type="text" id="admServicesTitle" /></label>
+          <label><span>Sous-titre</span><input type="text" id="admServicesSub" /></label>
+        </div>
+        <div id="admServicesList" style="display:grid;gap:12px;"></div>
+        <button type="button" class="admin-sec-btn" id="admAddService" style="justify-self:start;">+ Ajouter un service</button>
+      </div>
+
+      <!-- Tab: Products & Technologies -->
+      <div class="admin-panel" id="adminPanelProducts">
+        <div class="admin-grid-2">
+          <label><span>Titre de la section</span><input type="text" id="admTechTitle" /></label>
+          <label><span>Sous-titre</span><input type="text" id="admTechSub" /></label>
+        </div>
+        <div id="admProductsList" style="display:grid;gap:12px;"></div>
+        <button type="button" class="admin-sec-btn" id="admAddProduct" style="justify-self:start;">+ Ajouter un produit ou équipement</button>
+      </div>
+
+      <!-- Tab: Partners -->
+      <div class="admin-panel" id="adminPanelPartners">
+        <div class="admin-grid-2">
+          <label><span>Titre de la section</span><input type="text" id="admPartnersTitle" /></label>
+          <label><span>Sous-titre</span><input type="text" id="admPartnersSub" /></label>
+        </div>
+        <div id="admPartnersList" style="display:grid;gap:12px;"></div>
+        <button type="button" class="admin-sec-btn" id="admAddPartner" style="justify-self:start;">+ Ajouter un partenaire</button>
+      </div>
+
+      <!-- Tab: Clinic Gallery -->
+      <div class="admin-panel" id="adminPanelGallery">
+        <div class="admin-grid-2">
+          <label><span>Titre de la section</span><input type="text" id="admGalleryTitle" /></label>
+          <label><span>Sous-titre</span><input type="text" id="admGallerySub" /></label>
+        </div>
+        <div id="admGalleryList" style="display:grid;gap:12px;"></div>
+        <button type="button" class="admin-sec-btn" id="admAddGallery" style="justify-self:start;">+ Ajouter une photographie</button>
+      </div>
+
+      <div class="admin-footer">
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+          <button type="button" class="admin-danger-btn" id="admResetAll">Réinitialiser par défaut</button>
+          <span class="admin-saved-msg" id="admSavedMsg">Modifications enregistrées</span>
+        </div>
+        <div class="admin-footer-actions">
+          <button type="button" class="admin-sec-btn" id="admCancel">Fermer</button>
+          <button type="button" class="admin-save-btn" id="admSave">Enregistrer tout</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating WhatsApp Button -->
+  <a
+    id="waFloat"
+    class="wa-float"
+    href="https://wa.me/212600000000?text=Bonjour%20MediDental%2C%20je%20souhaite%20prendre%20rendez-vous."
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Contacter MediDental sur WhatsApp"
+    data-i18n-aria="whatsapp.aria"
+  >
+    <span class="wa-tip" data-i18n="whatsapp.label">Écrire sur WhatsApp</span>
+    <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+      <path d="M16.02 4C9.39 4 4 9.37 4 15.99c0 2.11.55 4.17 1.6 5.99L4 28l6.18-1.62a11.96 11.96 0 0 0 5.84 1.5h.01c6.62 0 12.01-5.37 12.01-11.99C28.04 9.37 22.65 4 16.02 4Zm0 21.86h-.01a9.9 9.9 0 0 1-5.05-1.38l-.36-.22-3.67.96.98-3.57-.24-.37a9.86 9.86 0 0 1-1.52-5.29c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 6.99 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.87-9.92 9.87Zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.76-1.66-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.21 3.09c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z" />
+    </svg>
+  </a>
 
   <script>
   (() => {
@@ -1315,41 +2819,796 @@
       hygiene: '/src/assets/images/service_hygiene_1798332036866.jpg'
     };
 
-    /* ── Services Gallery Data ── */
-    const SERVICES = [
-      {
-        title: ['Implantologie', '& Scanner 3D'],
-        value: 1250,
-        prefix: 'À partir de',
-        text: "Pose d'implants guidée par scanner 3D pour une précision chirurgicale optimale, une cicatrisation rapide et un rendu parfaitement naturel.",
-        img: IMAGES.implants,
-        pos: '50% 50%'
+    const WHATSAPP_NUMBER = '212600000000'; // Remplacez par le numéro WhatsApp de votre cabinet (sans + ni espaces)
+
+    /* ── Trilingual Dictionary (FR / AR / EN) ── */
+    const I18N = {
+      fr: {
+        metaTitle: 'MediDental — Clinique dentaire moderne',
+        metaDesc: "MediDental : clinique dentaire moderne dédiée à la précision médicale, au confort du patient et à l'esthétique du sourire. Implantologie, orthodontie invisible et soins préventifs.",
+        heroAlt: 'Chirurgienne-dentiste souriante dans la clinique moderne MediDental aux tons bleu clair et turquoise',
+        nav: {
+          aria: 'Navigation principale',
+          brandAria: 'MediDental accueil',
+          langAria: 'Choisir la langue',
+          home: 'Accueil',
+          services: 'Services',
+          about: 'À propos',
+          clinic: 'Notre cabinet',
+          cta: 'Rendez-vous'
+        },
+        heroA: {
+          kicker: 'Clinique dentaire moderne',
+          desc: 'Soins dentaires de précision et esthétique du sourire. Des technologies numériques douces au service de votre confort et de votre confiance.',
+          l1: 'Un sourire sain',
+          l2: 'et lumineux —'
+        },
+        heroB: {
+          kicker: 'Approche humaine & médicale',
+          desc: 'De la première consultation au suivi personnalisé, notre équipe vous accompagne avec douceur, transparence et excellence clinique.',
+          l1: '— pensé pour',
+          l2: 'durer chaque jour.',
+          cta: 'Prendre rendez-vous',
+          link: 'Découvrir nos soins'
+        },
+        heroSectionAria: 'Présentation MediDental',
+        about: {
+          sectionAria: 'À propos de MediDental',
+          h1: 'Des soins maîtrisés,',
+          h2: 'prouvés au <em class="ac">quotidien.</em>',
+          desc: 'Depuis plus de 18 ans, MediDental réunit chirurgie implantaire, orthodontie invisible et esthétique dentaire sous un même toit. Chaque plan de traitement est clair, chiffré et adapté à votre rythme.'
+        },
+        stats: {
+          v1: '8 500+', l1: 'Patients suivis',
+          v2: '18 ans', l2: "D'expertise clinique",
+          v3: '99 %', l3: 'Taux de satisfaction',
+          v4: '4,9 / 5', l4: 'Avis vérifiés'
+        },
+        servicesSection: {
+          sectionAria: 'Nos soins dentaires',
+          prevAria: 'Soin précédent',
+          nextAria: 'Soin suivant',
+          eyebrowPrefix: 'Soin',
+          more: 'Voir le parcours →'
+        },
+        services: [
+          {
+            title: ['Implantologie', '& Scanner 3D'],
+            value: 1250,
+            prefix: 'À partir de',
+            text: "Pose d'implants guidée par scanner 3D pour une précision chirurgicale optimale, une cicatrisation rapide et un rendu parfaitement naturel.",
+            img: IMAGES.implants,
+            pos: '50% 50%'
+          },
+          {
+            title: ['Esthétique', 'du sourire'],
+            value: 390,
+            prefix: 'À partir de',
+            text: 'Blanchiment médical, facettes en céramique ultra-fines et design numérique du sourire sur mesure pour sublimer votre harmonie faciale.',
+            img: IMAGES.cosmetic,
+            pos: '50% 50%'
+          },
+          {
+            title: ['Orthodontie', 'invisible'],
+            value: 2400,
+            prefix: 'À partir de',
+            text: 'Aligneurs transparents amovibles et suivi numérique sans empreintes classiques. Un alignement discret, confortable et prédictible.',
+            img: IMAGES.orthodontics,
+            pos: '50% 50%'
+          },
+          {
+            title: ['Prévention', '& Hygiène'],
+            value: 95,
+            prefix: 'À partir de',
+            text: 'Bilan préventif complet, détartrage doux par aéropolissage et conseils personnalisés dans un espace apaisant pensé pour votre sérénité.',
+            img: IMAGES.hygiene,
+            pos: '78% 50%'
+          }
+        ],
+        process: {
+          sectionAria: 'Notre parcours patient',
+          h1: 'De la première écoute,',
+          h2: 'étape après <em class="ac">étape en douceur.</em>',
+          desc: 'Tout est pensé et réalisé au sein du cabinet, afin que chaque étape soit suivie par la même équipe médicale qui veille sur votre sourire.'
+        },
+        stages: [
+          {
+            badge: '01',
+            label: 'Étape / Bilan',
+            heading: ["Tout commence par l'écoute,", 'et un diagnostic précis.'],
+            text: 'Entretien médical complet, imagerie 3D douce et examen minutieux. Nous prenons le temps de comprendre vos attentes et votre confort avant chaque décision.',
+            items: ['Entretien médical', 'Scanner intra-oral', 'Plan clair & chiffré'],
+            img: IMAGES.hygiene,
+            pos: '78% 50%',
+            cap: ['MediDental', 'Bilan initial 3D']
+          },
+          {
+            badge: '02',
+            label: 'Étape / Conception',
+            heading: ['Votre traitement modélisé', 'avant le premier soin.'],
+            text: 'Simulation numérique de votre futur sourire, choix des matériaux biocompatibles et présentation détaillée d’un devis transparent sans surprise.',
+            items: ['Simulation du sourire', 'Matériaux certifiés', 'Devis transparent'],
+            img: IMAGES.cosmetic,
+            pos: '50% 50%',
+            cap: ['MediDental', 'Étude personnalisée']
+          },
+          {
+            badge: '03',
+            label: 'Étape / Soins',
+            heading: ['Des gestes précis,', 'dans un calme absolu.'],
+            text: 'Nos soins sont réalisés avec des protocoles mini-invasifs et des anesthésies douces dans des salles lumineuses et impeccablement stérilisées.',
+            items: ['Anesthésie douce', 'Plateau technique 3D', 'Confort prioritaire'],
+            img: IMAGES.implants,
+            pos: '50% 50%',
+            cap: ['MediDental', 'Plateau technique']
+          },
+          {
+            badge: '04',
+            label: 'Étape / Suivi',
+            heading: ['Un sourire préservé', 'sur le long terme.'],
+            text: 'Visites de contrôle planifiées, rappels préventifs et accompagnement continu par la même équipe pour garantir la santé durable de vos dents.',
+            items: ['Contrôles réguliers', 'Hygiène préventive', 'Suivi personnalisé'],
+            img: IMAGES.orthodontics,
+            pos: '50% 50%',
+            cap: ['MediDental', 'Suivi continu']
+          }
+        ],
+        band: {
+          sectionAria: 'Notre cabinet MediDental',
+          h1: 'MediDental',
+          h2: "L'excellence du sourire",
+          cta: 'Prendre rendez-vous',
+          meta: 'Lun – Sam · 08h30 – 19h00 · Urgences prioritaires',
+          statVal: '8 500+',
+          statLabel: 'Patients accompagnés'
+        },
+        footer: {
+          copy: '© 2026 MediDental. Tous droits réservés.'
+        },
+        modal: {
+          closeAria: 'Fermer',
+          title: 'Prendre rendez-vous',
+          subtitle: 'Laissez-nous vos coordonnées et le motif de votre visite. Notre équipe vous recontacte sous 24 heures ouvrées.',
+          nameLabel: 'Nom complet',
+          namePh: 'Ex. Claire Laurent',
+          contactLabel: 'Téléphone ou e-mail',
+          contactPh: 'claire@exemple.fr ou +33 6 00 00 00 00',
+          serviceLabel: 'Type de consultation',
+          opt1: 'Bilan préventif & hygiène',
+          opt2: 'Implantologie & 3D',
+          opt3: 'Esthétique du sourire',
+          opt4: 'Orthodontie invisible',
+          msgLabel: 'Message (optionnel)',
+          msgPh: "Préférence d'horaire ou question médicale...",
+          err: 'Veuillez choisir une date, un créneau, votre nom et un contact valide.',
+          submit: 'Envoyer ma demande',
+          doneTitle: 'Demande enregistrée',
+          doneText: 'Merci ! Notre secrétariat MediDental vous recontactera très prochainement pour confirmer votre créneau.',
+          calAria: 'Calendrier de rendez-vous',
+          calPrev: 'Mois précédent',
+          calNext: 'Mois suivant',
+          slotsLabel: 'Créneaux disponibles',
+          calNote: 'Ouvert du lundi au samedi · Fermé le dimanche',
+          pickedPrefix: 'Sélectionné :',
+          pickPrompt: 'Choisissez un créneau horaire',
+          locale: 'fr-FR'
+        },
+        whatsapp: {
+          aria: 'Contacter MediDental sur WhatsApp',
+          label: 'Écrire sur WhatsApp',
+          message: 'Bonjour MediDental, je souhaite prendre rendez-vous.'
+        },
+        dentist: {
+          sectionAria: 'Notre Dentiste',
+          eyebrow: 'MediDental · Équipe médicale',
+          heading: 'Notre Dentiste',
+          navLink: 'Notre Dentiste',
+          discoverLink: 'Découvrir notre dentiste →',
+          adminBtn: 'Gérer le profil',
+          specLabel: 'Spécialisation',
+          expYearsLabel: 'Expérience',
+          langsLabel: 'Langues parlées',
+          quoteKicker: 'Philosophie professionnelle',
+          eduTitle: 'Formation et Diplômes',
+          eduSub: 'Parcours académique, certifications professionnelles et formation continue.',
+          expTitle: 'Expérience Professionnelle',
+          expSub: 'Établissements, postes occupés et expertise clinique pratiquée.',
+          specTitle: "Domaines d'Expertise",
+          specSub: 'Seules les spécialités appuyées par les qualifications du praticien sont affichées.',
+          ctaTitle: 'Prenez rendez-vous avec notre dentiste.',
+          ctaSub: 'Choisissez un créneau disponible directement dans notre calendrier en ligne.',
+          ctaBtn: 'Prendre rendez-vous',
+          emptyEdu: 'Aucune qualification renseignée pour le moment. Utilisez « Gérer le profil ».',
+          emptyExp: 'Aucune expérience renseignée pour le moment. Utilisez « Gérer le profil ».',
+          emptySpec: 'Aucun domaine sélectionné pour le moment.',
+          supportedBy: 'Qualification associée :',
+          catDegree: 'Diplôme universitaire',
+          catPostgrad: 'Formation post-graduée',
+          catCert: 'Certification',
+          catCont: 'Formation continue'
+        },
+        admin: {
+          title: 'Administration — Profil du Dentiste',
+          subtitle: "Modifiez les informations réelles du praticien, ses diplômes, expériences, spécialisations et options d'affichage.",
+          localNote: "Les modifications sont enregistrées localement dans ce navigateur. Aucune donnée fictive n'est publiée sans votre validation.",
+          tabProfile: 'Profil & Bio',
+          tabEdu: 'Formation & Certificats',
+          tabExp: 'Expérience',
+          tabSpec: 'Expertises & Visibilité',
+          uploadPhoto: 'Importer une photo',
+          resetPhoto: 'Photo par défaut',
+          fullName: 'Nom complet',
+          jobTitle: 'Titre professionnel',
+          specialization: 'Spécialisation principale',
+          years: "Années d'expérience",
+          bio: 'Biographie professionnelle',
+          quote: 'Message / Philosophie',
+          langs: 'Langues parlées',
+          langPh: 'Ex. Français, Arabe, Anglais',
+          addBtn: 'Ajouter',
+          addEdu: '+ Ajouter un diplôme ou certificat',
+          addExp: '+ Ajouter une expérience',
+          addSpec: "+ Ajouter un domaine d'expertise",
+          specHint: 'Cochez uniquement les domaines appuyés par les qualifications du dentiste :',
+          visibilityTitle: 'Sections affichées publiquement',
+          resetAll: 'Réinitialiser',
+          saved: 'Modifications enregistrées',
+          close: 'Fermer',
+          save: 'Enregistrer',
+          remove: 'Supprimer',
+          eduTitleField: 'Intitulé du diplôme / certificat',
+          eduInstField: 'Université ou institution',
+          eduYearField: 'Année',
+          eduCatField: 'Catégorie',
+          expRoleField: 'Poste / Fonction',
+          expClinicField: 'Clinique ou établissement',
+          expPeriodField: 'Période',
+          expDescField: 'Expertise clinique et soins réalisés',
+          specNameField: 'Nom de la spécialité',
+          specDescField: 'Description courte',
+          specQualField: 'Justificatif / Diplôme associé (optionnel)',
+          specEnabled: 'Afficher publiquement',
+          visPhoto: 'Portrait du dentiste',
+          visBio: 'Biographie',
+          visLangs: 'Langues parlées',
+          visQuote: 'Philosophie professionnelle',
+          visEdu: 'Formation et Diplômes',
+          visExp: 'Expérience Professionnelle',
+          visSpec: "Domaines d'Expertise",
+          visCta: 'Appel au rendez-vous'
+        }
       },
-      {
-        title: ['Esthétique', 'du sourire'],
-        value: 390,
-        prefix: 'À partir de',
-        text: 'Blanchiment médical, facettes en céramique ultra-fines et design numérique du sourire sur mesure pour sublimer votre harmonie faciale.',
-        img: IMAGES.cosmetic,
-        pos: '50% 50%'
+      ar: {
+        metaTitle: 'MediDental — عيادة أسنان حديثة',
+        metaDesc: 'MediDental: عيادة أسنان حديثة مكرّسة للدقة الطبية وراحة المريض وجمال الابتسامة. زراعة الأسنان، تقويم الأسنان الشفاف، والعناية الوقائية.',
+        heroAlt: 'طبيبة أسنان مبتسمة داخل عيادة MediDental الحديثة بدرجات الأزرق الفاتح والفيروزي',
+        nav: {
+          aria: 'التنقل الرئيسي',
+          brandAria: 'الصفحة الرئيسية MediDental',
+          langAria: 'اختيار اللغة',
+          home: 'الرئيسية',
+          services: 'الخدمات',
+          about: 'من نحن',
+          clinic: 'عيادتنا',
+          cta: 'احجز موعداً'
+        },
+        heroA: {
+          kicker: 'عيادة أسنان حديثة',
+          desc: 'علاجات أسنان دقيقة وتجميل للابتسامة. تقنيات رقمية لطيفة في خدمة راحتك وثقتك.',
+          l1: 'ابتسامة صحية',
+          l2: 'ومشرقة —'
+        },
+        heroB: {
+          kicker: 'رعاية إنسانية وطبية',
+          desc: 'من الاستشارة الأولى حتى المتابعة الشخصية، يرافقك فريقنا بلطف وشفافية وتميّز طبي.',
+          l1: '— صُمّمت لتدوم',
+          l2: 'كل يوم.',
+          cta: 'احجز موعداً',
+          link: 'اكتشف خدماتنا'
+        },
+        heroSectionAria: 'تقديم MediDental',
+        about: {
+          sectionAria: 'عن عيادة MediDental',
+          h1: 'رعاية متقنة،',
+          h2: 'تثبت جدارتها <em class="ac">كل يوم.</em>',
+          desc: 'منذ أكثر من 18 عاماً، تجمع MediDental بين زراعة الأسنان وتقويم الأسنان الشفاف وتجميل الابتسامة تحت سقف واحد. كل خطة علاج واضحة ومقدّرة التكلفة ومصممة حسب وتيرتك.'
+        },
+        stats: {
+          v1: '+8,500', l1: 'مريض تمت متابعتهم',
+          v2: '18 سنة', l2: 'من الخبرة السريرية',
+          v3: '99%', l3: 'نسبة رضا المرضى',
+          v4: '4.9 / 5', l4: 'تقييمات موثّقة'
+        },
+        servicesSection: {
+          sectionAria: 'خدماتنا الطبية للأسنان',
+          prevAria: 'الخدمة السابقة',
+          nextAria: 'الخدمة التالية',
+          eyebrowPrefix: 'الخدمة',
+          more: 'عرض المسار ←'
+        },
+        services: [
+          {
+            title: ['زراعة الأسنان', 'والتصوير ثلاثي الأبعاد'],
+            value: 1250,
+            prefix: 'ابتداءً من',
+            text: 'تركيب الغرسات بتوجيه التصوير ثلاثي الأبعاد لدقة جراحية مثالية وشفاء سريع ومظهر طبيعي تماماً.',
+            img: IMAGES.implants,
+            pos: '50% 50%'
+          },
+          {
+            title: ['تجميل', 'الابتسامة'],
+            value: 390,
+            prefix: 'ابتداءً من',
+            text: 'تبييض طبي، وعدسات خزفية فائقة الرقة، وتصميم رقمي مخصص للابتسامة يبرز تناسق ملامح وجهك.',
+            img: IMAGES.cosmetic,
+            pos: '50% 50%'
+          },
+          {
+            title: ['تقويم الأسنان', 'الشفاف'],
+            value: 2400,
+            prefix: 'ابتداءً من',
+            text: 'قوالب شفافة قابلة للإزالة ومتابعة رقمية بدون طبعات تقليدية. تقويم غير مرئي ومريح ودقيق النتائج.',
+            img: IMAGES.orthodontics,
+            pos: '50% 50%'
+          },
+          {
+            title: ['الوقاية', 'والنظافة الفموية'],
+            value: 95,
+            prefix: 'ابتداءً من',
+            text: 'فحص وقائي شامل، وتنظيف لطيف بتقنية النفث الهوائي، وإرشادات مخصصة في أجواء هادئة ومريحة.',
+            img: IMAGES.hygiene,
+            pos: '78% 50%'
+          }
+        ],
+        process: {
+          sectionAria: 'مسار رعاية المريض',
+          h1: 'من لحظة الإصغاء الأولى،',
+          h2: 'خطوة تلو <em class="ac">خطوة بكل هدوء.</em>',
+          desc: 'كل شيء يُخطَّط ويُنجَز داخل العيادة، ليُتابع كل مرحلة الفريق الطبي نفسه الذي يعتني بابتسامتك.'
+        },
+        stages: [
+          {
+            badge: '01',
+            label: 'المرحلة / التقييم',
+            heading: ['كل شيء يبدأ بالإصغاء،', 'وتشخيص دقيق.'],
+            text: 'مقابلة طبية شاملة وتصوير ثلاثي الأبعاد لطيف وفحص دقيق. نأخذ الوقت الكافي لفهم تطلعاتك وراحتك قبل أي قرار.',
+            items: ['مقابلة طبية', 'ماسح ضوئي فموي', 'خطة واضحة ومقدّرة'],
+            img: IMAGES.hygiene,
+            pos: '78% 50%',
+            cap: ['MediDental', 'تقييم أولي 3D']
+          },
+          {
+            badge: '02',
+            label: 'المرحلة / التصميم',
+            heading: ['علاجك مصمَّم رقمياً', 'قبل الجلسة الأولى.'],
+            text: 'محاكاة رقمية لابتسامتك المستقبلية، واختيار مواد متوافقة حيوياً، وعرض مفصّل لتكلفة شفافة بدون مفاجآت.',
+            items: ['محاكاة الابتسامة', 'مواد معتمدة', 'تكلفة شفافة'],
+            img: IMAGES.cosmetic,
+            pos: '50% 50%',
+            cap: ['MediDental', 'دراسة مخصصة']
+          },
+          {
+            badge: '03',
+            label: 'المرحلة / العلاج',
+            heading: ['إجراءات دقيقة،', 'في هدوء تام.'],
+            text: 'تُجرى علاجاتنا ببروتوكولات طفيفة التوغل وتخدير لطيف داخل غرف مشرقة ومعقمة بأعلى المعايير.',
+            items: ['تخدير لطيف', 'تقنيات ثلاثية الأبعاد', 'راحتك أولوية'],
+            img: IMAGES.implants,
+            pos: '50% 50%',
+            cap: ['MediDental', 'منصة تقنية متطورة']
+          },
+          {
+            badge: '04',
+            label: 'المرحلة / المتابعة',
+            heading: ['ابتسامة محمية', 'على المدى الطويل.'],
+            text: 'زيارات مراقبة مجدولة، وتذكيرات وقائية، ومرافقة مستمرة من الفريق نفسه لضمان صحة دائمة لأسنانك.',
+            items: ['مراقبة دورية', 'عناية وقائية', 'متابعة شخصية'],
+            img: IMAGES.orthodontics,
+            pos: '50% 50%',
+            cap: ['MediDental', 'متابعة مستمرة']
+          }
+        ],
+        band: {
+          sectionAria: 'عيادة MediDental',
+          h1: 'MediDental',
+          h2: 'تميّز الابتسامة',
+          cta: 'احجز موعداً',
+          meta: 'الإثنين – السبت · 08:30 – 19:00 · أولوية للحالات الطارئة',
+          statVal: '+8,500',
+          statLabel: 'مريض تمت مرافقتهم'
+        },
+        footer: {
+          copy: '© 2026 MediDental. جميع الحقوق محفوظة.'
+        },
+        modal: {
+          closeAria: 'إغلاق',
+          title: 'احجز موعداً',
+          subtitle: 'اترك لنا بياناتك وسبب زيارتك. سيتواصل معك فريقنا خلال 24 ساعة عمل.',
+          nameLabel: 'الاسم الكامل',
+          namePh: 'مثال: سارة بنعلي',
+          contactLabel: 'الهاتف أو البريد الإلكتروني',
+          contactPh: 'sara@example.com أو +212 6 00 00 00 00',
+          serviceLabel: 'نوع الاستشارة',
+          opt1: 'فحص وقائي ونظافة',
+          opt2: 'زراعة الأسنان والتصوير ثلاثي الأبعاد',
+          opt3: 'تجميل الابتسامة',
+          opt4: 'تقويم الأسنان الشفاف',
+          msgLabel: 'رسالة (اختياري)',
+          msgPh: 'الوقت المفضّل أو أي سؤال طبي...',
+          err: 'يرجى اختيار التاريخ والوقت وإدخال اسمك ووسيلة تواصل صالحة.',
+          submit: 'إرسال طلبي',
+          doneTitle: 'تم تسجيل طلبك',
+          doneText: 'شكراً لك! سيتواصل معك فريق الاستقبال في MediDental قريباً لتأكيد موعدك.',
+          calAria: 'تقويم حجز المواعيد',
+          calPrev: 'الشهر السابق',
+          calNext: 'الشهر التالي',
+          slotsLabel: 'الأوقات المتاحة',
+          calNote: 'مفتوح من الإثنين إلى السبت · مغلق يوم الأحد',
+          pickedPrefix: 'الموعد المختار:',
+          pickPrompt: 'اختر وقتاً مناسباً',
+          locale: 'ar'
+        },
+        whatsapp: {
+          aria: 'تواصل مع MediDental عبر واتساب',
+          label: 'تواصل عبر واتساب',
+          message: 'مرحباً MediDental، أرغب في حجز موعد.'
+        },
+        dentist: {
+          sectionAria: 'طبيبنا',
+          eyebrow: 'MediDental · الفريق الطبي',
+          heading: 'طبيبنا',
+          navLink: 'طبيبنا',
+          discoverLink: 'تعرّف على طبيبنا ←',
+          adminBtn: 'إدارة الملف',
+          specLabel: 'التخصص',
+          expYearsLabel: 'الخبرة',
+          langsLabel: 'اللغات المتحدث بها',
+          quoteKicker: 'الفلسفة المهنية',
+          eduTitle: 'التكوين والشهادات',
+          eduSub: 'المسار الأكاديمي، الشهادات المهنية، والتكوين المستمر.',
+          expTitle: 'الخبرة المهنية',
+          expSub: 'العيادات والمؤسسات السابقة والمناصب والخبرات السريرية.',
+          specTitle: 'مجالات الخبرة',
+          specSub: 'يتم عرض التخصصات المدعومة بشهادات الطبيب ومؤهلاته فقط.',
+          ctaTitle: 'احجز موعداً مع طبيبنا.',
+          ctaSub: 'اختر الوقت المناسب مباشرة من تقويم الحجز الإلكتروني.',
+          ctaBtn: 'احجز موعداً',
+          emptyEdu: 'لا توجد شهادات مضافة بعد. استخدم «إدارة الملف».',
+          emptyExp: 'لا توجد خبرات مضافة بعد. استخدم «إدارة الملف».',
+          emptySpec: 'لم يتم تحديد أي مجال بعد.',
+          supportedBy: 'المؤهل المرتبط:',
+          catDegree: 'شهادة جامعية',
+          catPostgrad: 'تكوين ما بعد التخرج',
+          catCert: 'شهادة مهنية',
+          catCont: 'تكوين مستمر'
+        },
+        admin: {
+          title: 'لوحة الإدارة — ملف الطبيب',
+          subtitle: 'عدّل المعلومات الحقيقية للطبيب وشهاداته وخبراته وتخصصاته وخيارات العرض العام.',
+          localNote: 'يتم حفظ التعديلات محلياً في هذا المتصفح فقط.',
+          tabProfile: 'الملف والسيرة',
+          tabEdu: 'الشهادات والتكوين',
+          tabExp: 'الخبرة',
+          tabSpec: 'التخصصات والعرض',
+          uploadPhoto: 'رفع صورة',
+          resetPhoto: 'الصورة الافتراضية',
+          fullName: 'الاسم الكامل',
+          jobTitle: 'المسمى المهني',
+          specialization: 'التخصص الرئيسي',
+          years: 'سنوات الخبرة',
+          bio: 'السيرة المهنية',
+          quote: 'الرسالة / الفلسفة',
+          langs: 'اللغات المتحدث بها',
+          langPh: 'مثال: العربية، الفرنسية، الإنجليزية',
+          addBtn: 'إضافة',
+          addEdu: '+ إضافة شهادة أو تكوين',
+          addExp: '+ إضافة خبرة مهنية',
+          addSpec: '+ إضافة مجال خبرة',
+          specHint: 'فعّل فقط التخصصات المدعومة بشهادات الطبيب:',
+          visibilityTitle: 'الأقسام المعروضة للزوار',
+          resetAll: 'إعادة تعيين',
+          saved: 'تم حفظ التعديلات',
+          close: 'إغلاق',
+          save: 'حفظ',
+          remove: 'حذف',
+          eduTitleField: 'عنوان الشهادة أو الدبلوم',
+          eduInstField: 'الجامعة أو المؤسسة',
+          eduYearField: 'السنة',
+          eduCatField: 'الفئة',
+          expRoleField: 'المنصب',
+          expClinicField: 'العيادة أو المؤسسة',
+          expPeriodField: 'الفترة',
+          expDescField: 'مجالات الخبرة والعلاجات المنجزة',
+          specNameField: 'اسم التخصص',
+          specDescField: 'وصف قصير',
+          specQualField: 'الشهادة الداعمة (اختياري)',
+          specEnabled: 'عرض للعموم',
+          visPhoto: 'صورة الطبيب',
+          visBio: 'السيرة المهنية',
+          visLangs: 'اللغات المتحدث بها',
+          visQuote: 'الفلسفة المهنية',
+          visEdu: 'التكوين والشهادات',
+          visExp: 'الخبرة المهنية',
+          visSpec: 'مجالات الخبرة',
+          visCta: 'دعوة لحجز موعد'
+        }
       },
-      {
-        title: ['Orthodontie', 'invisible'],
-        value: 2400,
-        prefix: 'À partir de',
-        text: 'Aligneurs transparents amovibles et suivi numérique sans empreintes classiques. Un alignement discret, confortable et prédictible.',
-        img: IMAGES.orthodontics,
-        pos: '50% 50%'
-      },
-      {
-        title: ['Prévention', '& Hygiène'],
-        value: 95,
-        prefix: 'À partir de',
-        text: 'Bilan préventif complet, détartrage doux par aéropolissage et conseils personnalisés dans un espace apaisant pensé pour votre sérénité.',
-        img: IMAGES.hygiene,
-        pos: '78% 50%'
+      en: {
+        metaTitle: 'MediDental — Modern Dental Clinic',
+        metaDesc: 'MediDental: a modern dental clinic dedicated to clinical precision, patient comfort, and smile aesthetics. Implantology, clear orthodontics, and preventive care.',
+        heroAlt: 'Smiling dentist inside the modern MediDental clinic with light blue and turquoise interiors',
+        nav: {
+          aria: 'Main navigation',
+          brandAria: 'MediDental home',
+          langAria: 'Choose language',
+          home: 'Home',
+          services: 'Services',
+          about: 'About',
+          clinic: 'Our Clinic',
+          cta: 'Book Now'
+        },
+        heroA: {
+          kicker: 'Modern dental clinic',
+          desc: 'Precision dentistry and smile aesthetics. Gentle digital technology designed around your comfort and confidence.',
+          l1: 'A healthy,',
+          l2: 'radiant smile —'
+        },
+        heroB: {
+          kicker: 'Human & clinical care',
+          desc: 'From your first consultation to long-term follow-up, our team guides you with care, transparency, and clinical excellence.',
+          l1: '— designed to',
+          l2: 'last every day.',
+          cta: 'Book an appointment',
+          link: 'Explore our services'
+        },
+        heroSectionAria: 'MediDental introduction',
+        about: {
+          sectionAria: 'About MediDental',
+          h1: 'Refined dental care,',
+          h2: 'proven every <em class="ac">single day.</em>',
+          desc: 'For over 18 years, MediDental has brought implantology, clear aligners, and cosmetic dentistry together under one roof. Every treatment plan is clear, itemized, and tailored to your pace.'
+        },
+        stats: {
+          v1: '8,500+', l1: 'Patients cared for',
+          v2: '18 yrs', l2: 'Clinical expertise',
+          v3: '99%', l3: 'Patient satisfaction',
+          v4: '4.9 / 5', l4: 'Verified reviews'
+        },
+        servicesSection: {
+          sectionAria: 'Our dental services',
+          prevAria: 'Previous service',
+          nextAria: 'Next service',
+          eyebrowPrefix: 'Service',
+          more: 'View the process →'
+        },
+        services: [
+          {
+            title: ['Implantology', '& 3D Scanning'],
+            value: 1250,
+            prefix: 'From',
+            text: 'Implant placement guided by 3D scanning for optimal surgical precision, fast healing, and completely natural-looking results.',
+            img: IMAGES.implants,
+            pos: '50% 50%'
+          },
+          {
+            title: ['Smile', 'Aesthetics'],
+            value: 390,
+            prefix: 'From',
+            text: 'Medical whitening, ultra-thin ceramic veneers, and bespoke digital smile design crafted to harmonize with your facial features.',
+            img: IMAGES.cosmetic,
+            pos: '50% 50%'
+          },
+          {
+            title: ['Clear', 'Orthodontics'],
+            value: 2400,
+            prefix: 'From',
+            text: 'Removable transparent aligners with digital tracking and no traditional molds. Discreet, comfortable, and predictable alignment.',
+            img: IMAGES.orthodontics,
+            pos: '50% 50%'
+          },
+          {
+            title: ['Prevention', '& Hygiene'],
+            value: 95,
+            prefix: 'From',
+            text: 'Comprehensive preventive checkups, gentle air-polishing cleaning, and tailored guidance in a calm, welcoming environment.',
+            img: IMAGES.hygiene,
+            pos: '78% 50%'
+          }
+        ],
+        process: {
+          sectionAria: 'Our patient journey',
+          h1: 'From the first conversation,',
+          h2: 'step by <em class="ac">gentle step.</em>',
+          desc: 'Everything is planned and performed in-house, so every stage is guided by the same medical team caring for your smile.'
+        },
+        stages: [
+          {
+            badge: '01',
+            label: 'Stage / Assessment',
+            heading: ['Everything begins with listening,', 'and an accurate diagnosis.'],
+            text: 'Thorough medical consultation, gentle 3D imaging, and careful examination. We take the time to understand your goals and comfort before every decision.',
+            items: ['Medical consultation', 'Intraoral 3D scan', 'Clear itemized plan'],
+            img: IMAGES.hygiene,
+            pos: '78% 50%',
+            cap: ['MediDental', 'Initial 3D Assessment']
+          },
+          {
+            badge: '02',
+            label: 'Stage / Design',
+            heading: ['Your treatment modeled', 'before the very first visit.'],
+            text: 'Digital simulation of your future smile, selection of biocompatible materials, and a detailed transparent estimate with no surprises.',
+            items: ['Smile simulation', 'Certified materials', 'Transparent pricing'],
+            img: IMAGES.cosmetic,
+            pos: '50% 50%',
+            cap: ['MediDental', 'Custom Study']
+          },
+          {
+            badge: '03',
+            label: 'Stage / Treatment',
+            heading: ['Precise clinical care,', 'in complete calm.'],
+            text: 'Our treatments follow minimally invasive protocols with gentle anesthesia inside bright, impeccably sterilized suites.',
+            items: ['Gentle anesthesia', '3D clinical suite', 'Comfort first'],
+            img: IMAGES.implants,
+            pos: '50% 50%',
+            cap: ['MediDental', 'Clinical Suite']
+          },
+          {
+            badge: '04',
+            label: 'Stage / Follow-up',
+            heading: ['A healthy smile protected', 'for the long term.'],
+            text: 'Scheduled checkups, preventive reminders, and ongoing guidance from the same team to preserve the lasting health of your teeth.',
+            items: ['Regular checkups', 'Preventive hygiene', 'Personal follow-up'],
+            img: IMAGES.orthodontics,
+            pos: '50% 50%',
+            cap: ['MediDental', 'Ongoing Care']
+          }
+        ],
+        band: {
+          sectionAria: 'MediDental clinic',
+          h1: 'MediDental',
+          h2: 'Excellence in smile care',
+          cta: 'Book an appointment',
+          meta: 'Mon – Sat · 8:30 AM – 7:00 PM · Priority emergencies',
+          statVal: '8,500+',
+          statLabel: 'Patients supported'
+        },
+        footer: {
+          copy: '© 2026 MediDental. All rights reserved.'
+        },
+        modal: {
+          closeAria: 'Close',
+          title: 'Book an appointment',
+          subtitle: 'Leave us your contact details and the reason for your visit. Our team will get back to you within 24 business hours.',
+          nameLabel: 'Full name',
+          namePh: 'e.g. Claire Laurent',
+          contactLabel: 'Phone or email',
+          contactPh: 'claire@example.com or +1 555 000 0000',
+          serviceLabel: 'Consultation type',
+          opt1: 'Preventive checkup & hygiene',
+          opt2: 'Implantology & 3D scanning',
+          opt3: 'Smile aesthetics',
+          opt4: 'Clear orthodontics',
+          msgLabel: 'Message (optional)',
+          msgPh: 'Preferred time or medical question...',
+          err: 'Please select a date and time slot, and enter your name and valid contact.',
+          submit: 'Send my request',
+          doneTitle: 'Request received',
+          doneText: 'Thank you! Our MediDental reception team will reach out shortly to confirm your appointment.',
+          calAria: 'Appointment calendar',
+          calPrev: 'Previous month',
+          calNext: 'Next month',
+          slotsLabel: 'Available time slots',
+          calNote: 'Open Mon – Sat · Closed Sunday',
+          pickedPrefix: 'Selected:',
+          pickPrompt: 'Choose a time slot',
+          locale: 'en-US'
+        },
+        whatsapp: {
+          aria: 'Contact MediDental on WhatsApp',
+          label: 'Chat on WhatsApp',
+          message: 'Hello MediDental, I would like to book an appointment.'
+        },
+        dentist: {
+          sectionAria: 'Our Dentist',
+          eyebrow: 'MediDental · Medical Team',
+          heading: 'Our Dentist',
+          navLink: 'Our Dentist',
+          discoverLink: 'Meet our dentist →',
+          adminBtn: 'Manage profile',
+          specLabel: 'Specialization',
+          expYearsLabel: 'Experience',
+          langsLabel: 'Languages spoken',
+          quoteKicker: 'Professional Philosophy',
+          eduTitle: 'Education & Qualifications',
+          eduSub: 'Academic background, professional certifications, and continuing education.',
+          expTitle: 'Professional Experience',
+          expSub: 'Previous clinics, positions held, and specialized clinical care.',
+          specTitle: 'Areas of Expertise',
+          specSub: 'Only specializations supported by the dentist’s qualifications are displayed.',
+          ctaTitle: 'Book an appointment with our dentist.',
+          ctaSub: 'Select an available slot directly in our online booking calendar.',
+          ctaBtn: 'Book an appointment',
+          emptyEdu: 'No qualifications added yet. Use “Manage profile”.',
+          emptyExp: 'No experience added yet. Use “Manage profile”.',
+          emptySpec: 'No areas of expertise enabled yet.',
+          supportedBy: 'Supported by:',
+          catDegree: 'University degree',
+          catPostgrad: 'Postgraduate qualification',
+          catCert: 'Certification',
+          catCont: 'Continuing education'
+        },
+        admin: {
+          title: 'Admin — Dentist Profile',
+          subtitle: 'Edit the dentist’s verified information, diplomas, experience, specializations, and public visibility.',
+          localNote: 'Changes are saved locally in this browser. No fictional details are published.',
+          tabProfile: 'Profile & Bio',
+          tabEdu: 'Education & Certs',
+          tabExp: 'Experience',
+          tabSpec: 'Expertise & Visibility',
+          uploadPhoto: 'Upload photo',
+          resetPhoto: 'Default photo',
+          fullName: 'Full name',
+          jobTitle: 'Professional title',
+          specialization: 'Main specialization',
+          years: 'Years of experience',
+          bio: 'Professional biography',
+          quote: 'Message / Philosophy',
+          langs: 'Languages spoken',
+          langPh: 'e.g. French, Arabic, English',
+          addBtn: 'Add',
+          addEdu: '+ Add qualification or certificate',
+          addExp: '+ Add experience',
+          addSpec: '+ Add area of expertise',
+          specHint: 'Enable only specializations supported by the dentist’s qualifications:',
+          visibilityTitle: 'Publicly visible sections',
+          resetAll: 'Reset',
+          saved: 'Changes saved',
+          close: 'Close',
+          save: 'Save',
+          remove: 'Remove',
+          eduTitleField: 'Degree / certificate title',
+          eduInstField: 'University or institution',
+          eduYearField: 'Year',
+          eduCatField: 'Category',
+          expRoleField: 'Position / Role',
+          expClinicField: 'Clinic or institution',
+          expPeriodField: 'Period',
+          expDescField: 'Clinical expertise & treatments',
+          specNameField: 'Specialization name',
+          specDescField: 'Short description',
+          specQualField: 'Supporting qualification (optional)',
+          specEnabled: 'Display publicly',
+          visPhoto: 'Dentist portrait',
+          visBio: 'Biography',
+          visLangs: 'Languages spoken',
+          visQuote: 'Professional philosophy',
+          visEdu: 'Education & Qualifications',
+          visExp: 'Professional Experience',
+          visSpec: 'Areas of Expertise',
+          visCta: 'Appointment CTA'
+        }
       }
-    ];
+    };
+
+    const LANG_KEY = 'medidental_lang';
+    let currentLang = 'fr';
+    try {
+      const saved = localStorage.getItem(LANG_KEY);
+      if (saved === 'ar' || saved === 'fr' || saved === 'en') currentLang = saved;
+    } catch (_) {}
+
+    let SERVICES = I18N[currentLang].services;
+    let STAGES = I18N[currentLang].stages;
+
+    function formatPrice(val, lang = currentLang) {
+      if (lang === 'ar') return val.toLocaleString('en-US') + ' €';
+      if (lang === 'en') return '€' + val.toLocaleString('en-US');
+      return '€' + val.toLocaleString('fr-FR');
+    }
+
+    function lookupI18n(dict, path) {
+      return path.split('.').reduce((acc, k) => (acc && acc[k] !== undefined ? acc[k] : undefined), dict);
+    }
 
     const gTrack = document.getElementById('gTrack');
     const gSlides = [];
@@ -1358,130 +3617,138 @@
     const gTitleEls = [];
     const gValEls = [];
 
-    SERVICES.forEach((s, idx) => {
-      const slide = document.createElement('div');
-      slide.className = 'slide';
-      const num = '0' + (idx + 1);
-      const formattedVal = '€' + s.value.toLocaleString('fr-FR');
-      slide.innerHTML = `
-        <div class="txt">
-          <div class="eyebrow">Soin ${num} / 04</div>
-          <h3><span class="gline">${s.title[0]}</span><span class="gline">${s.title[1]}</span></h3>
-          <hr />
-          <div class="eyebrow">${s.prefix}</div>
-          <div class="val">${formattedVal}</div>
-          <p>${s.text}</p>
-          <a class="more eyebrow" href="#parcours">Voir le parcours →</a>
-        </div>
-        <div class="card" role="img" aria-label="${s.title[0]} ${s.title[1]}"></div>
-      `;
-      const card = slide.querySelector('.card');
-      card.style.backgroundImage = `url("${s.img}")`;
-      card.style.backgroundPosition = s.pos;
-      gTrack.appendChild(slide);
-      gSlides.push(slide);
-      gTexts.push(slide.querySelector('.txt'));
-      gCards.push(card);
-      gTitleEls.push(slide.querySelector('h3'));
-      gValEls.push(slide.querySelector('.val'));
-    });
-
-    /* ── 4-Stage Process Data ── */
-    const STAGES = [
-      {
-        badge: '01',
-        label: 'Étape / Bilan',
-        heading: ["Tout commence par l'écoute,", 'et un diagnostic précis.'],
-        text: 'Entretien médical complet, imagerie 3D douce et examen minutieux. Nous prenons le temps de comprendre vos attentes et votre confort avant chaque décision.',
-        items: ['Entretien médical', 'Scanner intra-oral', 'Plan clair & chiffré'],
-        img: IMAGES.hygiene,
-        pos: '78% 50%',
-        cap: ['MediDental', 'Bilan initial 3D']
-      },
-      {
-        badge: '02',
-        label: 'Étape / Conception',
-        heading: ['Votre traitement modélisé', 'avant le premier soin.'],
-        text: 'Simulation numérique de votre futur sourire, choix des matériaux biocompatibles et présentation détaillée d’un devis transparent sans surprise.',
-        items: ['Simulation du sourire', 'Matériaux certifiés', 'Devis transparent'],
-        img: IMAGES.cosmetic,
-        pos: '50% 50%',
-        cap: ['MediDental', 'Étude personnalisée']
-      },
-      {
-        badge: '03',
-        label: 'Étape / Soins',
-        heading: ['Des gestes précis,', 'dans un calme absolu.'],
-        text: 'Nos soins sont réalisés avec des protocoles mini-invasifs et des anesthésies douces dans des salles lumineuses et impeccablement stérilisées.',
-        items: ['Anesthésie douce', 'Plateau technique 3D', 'Confort prioritaire'],
-        img: IMAGES.implants,
-        pos: '50% 50%',
-        cap: ['MediDental', 'Plateau technique']
-      },
-      {
-        badge: '04',
-        label: 'Étape / Suivi',
-        heading: ['Un sourire préservé', 'sur le long terme.'],
-        text: 'Visites de contrôle planifiées, rappels préventifs et accompagnement continu par la même équipe pour garantir la santé durable de vos dents.',
-        items: ['Contrôles réguliers', 'Hygiène préventive', 'Suivi personnalisé'],
-        img: IMAGES.orthodontics,
-        pos: '50% 50%',
-        cap: ['MediDental', 'Suivi continu']
-      }
-    ];
-
     const stagesWrap = document.getElementById('stages');
     const stageEls = [];
-    STAGES.forEach((s) => {
-      const el = document.createElement('div');
-      el.className = 'stage';
-      el.innerHTML = `
-        <div class="badge-row fadeup">
-          <b>${s.badge}</b>
-          <span class="eyebrow">${s.label}</span>
-        </div>
-        <h3 class="rv">
-          <span class="ln"><span>${s.heading[0]}</span></span>
-          <span class="ln"><span>${s.heading[1]}</span></span>
-        </h3>
-        <p class="fadeup">${s.text}</p>
-        <ul class="fadeup">
-          ${s.items.map(it => `<li>${it}</li>`).join('')}
-        </ul>
-      `;
-      stagesWrap.appendChild(el);
-      stageEls.push(el);
-    });
-
     const pCard = document.getElementById('pCard');
     const pCap = document.getElementById('pCap');
-    const initialLay = document.createElement('div');
-    initialLay.className = 'lay';
-    initialLay.style.backgroundImage = `url("${STAGES[0].img}")`;
-    initialLay.style.backgroundPosition = STAGES[0].pos;
-    pCard.insertBefore(initialLay, pCap);
 
-    /* ── Split Hero Headlines into characters ── */
+    function buildServices() {
+      gTrack.innerHTML = '';
+      gSlides.length = 0;
+      gCards.length = 0;
+      gTexts.length = 0;
+      gTitleEls.length = 0;
+      gValEls.length = 0;
+      const ss = I18N[currentLang].servicesSection;
+      SERVICES.forEach((s, idx) => {
+        const slide = document.createElement('div');
+        slide.className = 'slide';
+        const num = '0' + (idx + 1);
+        const formattedVal = formatPrice(s.value, currentLang);
+        slide.innerHTML = `
+          <div class="txt">
+            <div class="eyebrow">${ss.eyebrowPrefix} ${num} / 04</div>
+            <h3><span class="gline">${s.title[0]}</span><span class="gline">${s.title[1]}</span></h3>
+            <hr />
+            <div class="eyebrow">${s.prefix}</div>
+            <div class="val">${formattedVal}</div>
+            <p>${s.text}</p>
+            <a class="more eyebrow" href="#parcours">${ss.more}</a>
+          </div>
+          <div class="card" role="img" aria-label="${s.title[0]} ${s.title[1]}"></div>
+        `;
+        const card = slide.querySelector('.card');
+        card.style.backgroundImage = `url("${s.img}")`;
+        card.style.backgroundPosition = s.pos;
+        gTrack.appendChild(slide);
+        gSlides.push(slide);
+        gTexts.push(slide.querySelector('.txt'));
+        gCards.push(card);
+        gTitleEls.push(slide.querySelector('h3'));
+        gValEls.push(slide.querySelector('.val'));
+      });
+    }
+
+    let io = null;
+    function observeTargets(els) {
+      if (reduced || !io) {
+        els.forEach((el) => el.classList.add('in'));
+        return;
+      }
+      els.forEach((el) => {
+        const r = el.getBoundingClientRect();
+        if (r.top < window.innerHeight * 0.95 && r.bottom > 0) el.classList.add('in');
+        else io.observe(el);
+      });
+    }
+
+    function buildStages() {
+      stagesWrap.innerHTML = '';
+      stageEls.length = 0;
+      STAGES.forEach((s) => {
+        const el = document.createElement('div');
+        el.className = 'stage';
+        el.innerHTML = `
+          <div class="badge-row fadeup">
+            <b>${s.badge}</b>
+            <span class="eyebrow">${s.label}</span>
+          </div>
+          <h3 class="rv">
+            <span class="ln"><span>${s.heading[0]}</span></span>
+            <span class="ln"><span>${s.heading[1]}</span></span>
+          </h3>
+          <p class="fadeup">${s.text}</p>
+          <ul class="fadeup">
+            ${s.items.map(it => `<li>${it}</li>`).join('')}
+          </ul>
+        `;
+        stagesWrap.appendChild(el);
+        stageEls.push(el);
+      });
+
+      pCard.querySelectorAll('.lay').forEach((old) => old.remove());
+      const initialLay = document.createElement('div');
+      initialLay.className = 'lay';
+      initialLay.style.backgroundImage = `url("${STAGES[0].img}")`;
+      initialLay.style.backgroundPosition = STAGES[0].pos;
+      pCard.insertBefore(initialLay, pCap);
+      pCap.innerHTML = `<span>${STAGES[0].cap[0]}</span><span>${STAGES[0].cap[1]}</span>`;
+
+      observeTargets(Array.from(stagesWrap.querySelectorAll('.rv, .fadeup')));
+    }
+
+    /* ── Split Hero Headlines (characters for FR, words for AR to preserve cursive shaping) ── */
     function splitBlock(block) {
+      if (block._timers) {
+        while (block._timers.length) clearTimeout(block._timers.pop());
+      }
       const lines = [];
+      const isAr = currentLang === 'ar';
       block.querySelectorAll('.split .l1, .split .l2').forEach((line) => {
         const text = line.textContent;
         line.textContent = '';
         const spans = [];
-        for (let i = 0; i < text.length; i++) {
-          const ch = document.createElement('span');
-          ch.className = 'ch';
-          ch.textContent = text[i];
-          if (reduced) ch.classList.add('in');
-          line.appendChild(ch);
-          spans.push(ch);
+        if (isAr) {
+          const parts = text.split(/(\s+)/);
+          parts.forEach((part) => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) {
+              line.appendChild(document.createTextNode(part));
+            } else {
+              const wd = document.createElement('span');
+              wd.className = 'wd';
+              wd.textContent = part;
+              if (reduced) wd.classList.add('in');
+              line.appendChild(wd);
+              spans.push(wd);
+            }
+          });
+        } else {
+          for (let i = 0; i < text.length; i++) {
+            const ch = document.createElement('span');
+            ch.className = 'ch';
+            ch.textContent = text[i];
+            if (reduced) ch.classList.add('in');
+            line.appendChild(ch);
+            spans.push(ch);
+          }
         }
         lines.push(spans);
       });
       block._lines = lines;
       block._fadeups = Array.from(block.querySelectorAll('.fadeup'));
       block._timers = [];
-      block._on = false;
+      block._on = null;
     }
 
     function charsIn(block, on) {
@@ -1498,9 +3765,11 @@
         block._fadeups.forEach(f => f.classList.remove('in'));
         return;
       }
+      const isAr = currentLang === 'ar';
       block._lines.forEach((line, li) => {
         line.forEach((s, i) => {
-          const t = setTimeout(() => s.classList.add('in'), li * 30 + i * 8);
+          const delay = isAr ? (li * 80 + i * 55) : (li * 30 + i * 8);
+          const t = setTimeout(() => s.classList.add('in'), delay);
           block._timers.push(t);
         });
       });
@@ -1512,8 +3781,6 @@
 
     const copyA = document.getElementById('copyA');
     const copyB = document.getElementById('copyB');
-    splitBlock(copyA);
-    splitBlock(copyB);
 
     /* ── Reveal Observer ── */
     Array.from(document.querySelectorAll('#apropos .stats > div')).forEach((el, k) => {
@@ -1523,13 +3790,8 @@
       el.style.transitionDelay = '0.1s';
     });
 
-    const revealTargets = Array.from(document.querySelectorAll('.rv, .fadeup')).filter(
-      (el) => !copyA.contains(el) && !copyB.contains(el)
-    );
-    if (reduced) {
-      revealTargets.forEach((el) => el.classList.add('in'));
-    } else {
-      const io = new IntersectionObserver((entries) => {
+    if (!reduced) {
+      io = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add('in');
@@ -1537,8 +3799,17 @@
           }
         });
       }, { threshold: 0.22 });
-      revealTargets.forEach((el) => io.observe(el));
     }
+
+    const staticRevealTargets = Array.from(document.querySelectorAll('.rv, .fadeup')).filter(
+      (el) => !copyA.contains(el) && !copyB.contains(el)
+    );
+    observeTargets(staticRevealTargets);
+
+    buildServices();
+    buildStages();
+    splitBlock(copyA);
+    splitBlock(copyB);
 
     /* ── Load reveal: staggered vertical bars ── */
     const cellsCv = document.getElementById('cells');
@@ -1656,12 +3927,32 @@
     const GLITCH_CHARS = '+*=#ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
 
     function runGlitchTitle(el, lines) {
+      el.innerHTML = `<span class="gline">${lines[0]}</span><span class="gline">${lines[1]}</span>`;
+      el.style.textShadow = 'none';
+      if (currentLang === 'ar' || reduced) {
+        if (currentLang === 'ar' && !reduced) {
+          el.classList.remove('ar-settle');
+          el.style.opacity = '0.2';
+          el.style.filter = 'blur(6px)';
+          requestAnimationFrame(() => requestAnimationFrame(() => {
+            el.classList.add('ar-settle');
+            el.style.opacity = '1';
+            el.style.filter = 'blur(0)';
+          }));
+        } else {
+          el.style.opacity = '1';
+          el.style.filter = 'none';
+        }
+        return;
+      }
+      el.style.opacity = '1';
+      el.style.filter = 'none';
       const total = lines.join('').length;
       const dur = 340;
       const start = performance.now();
       const step = (now) => {
         const k = clamp((now - start) / dur);
-        if (k >= 1 || reduced) {
+        if (k >= 1) {
           el.innerHTML = `<span class="gline">${lines[0]}</span><span class="gline">${lines[1]}</span>`;
           el.style.textShadow = 'none';
           return;
@@ -1685,7 +3976,7 @@
     }
 
     function runValueCount(el, targetVal) {
-      const target = '€' + targetVal.toLocaleString('fr-FR');
+      const target = formatPrice(targetVal, currentLang);
       if (reduced) { el.textContent = target; return; }
       const dur = 900;
       const start = performance.now();
@@ -1716,7 +4007,9 @@
         if (i !== idx) {
           gTitleEls[i].innerHTML = `<span class="gline">${s.title[0]}</span><span class="gline">${s.title[1]}</span>`;
           gTitleEls[i].style.textShadow = 'none';
-          gValEls[i].textContent = '€' + s.value.toLocaleString('fr-FR');
+          gTitleEls[i].style.opacity = '1';
+          gTitleEls[i].style.filter = 'none';
+          gValEls[i].textContent = formatPrice(s.value, currentLang);
         }
       });
       runGlitchTitle(gTitleEls[idx], SERVICES[idx].title);
@@ -1852,19 +4145,162 @@
       bandWash.style.opacity = washOp.toFixed(3);
     }
 
-    /* ── Booking Modal ── */
+    /* ── Booking Modal & Interactive Calendar ── */
     const modal = document.getElementById('bookingModal');
     const closeBtn = document.getElementById('closeBooking');
     const form = document.getElementById('bookingForm');
     const bName = document.getElementById('bName');
     const bContact = document.getElementById('bContact');
+    const bService = document.getElementById('bService');
     const bErr = document.getElementById('bErr');
     const bDone = document.getElementById('bDone');
+    const bDoneMeta = document.getElementById('bDoneMeta');
+    const calMonthEl = document.getElementById('calMonth');
+    const calDowEl = document.getElementById('calDow');
+    const calGridEl = document.getElementById('calGrid');
+    const calSlotsEl = document.getElementById('calSlots');
+    const calPickedEl = document.getElementById('calPicked');
+    const calPrevBtn = document.getElementById('calPrev');
+    const calNextBtn = document.getElementById('calNext');
+
+    const TIME_SLOTS = ['09:00', '10:00', '11:00', '14:00', '15:30', '17:00', '18:00'];
+    const todayBase = new Date();
+    todayBase.setHours(0, 0, 0, 0);
+
+    function nextOpenDate(from) {
+      const d = new Date(from.getTime());
+      if (d.getDay() === 0) d.setDate(d.getDate() + 1);
+      return d;
+    }
+
+    let selectedDate = nextOpenDate(todayBase);
+    let calViewYear = selectedDate.getFullYear();
+    let calViewMonth = selectedDate.getMonth();
+    let selectedSlot = '10:00';
+    let lastBookedSummary = null;
+
+    function sameDay(a, b) {
+      return a && b && a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+    }
+
+    function formatSelectedDate(d, loc) {
+      try {
+        return new Intl.DateTimeFormat(loc, { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' }).format(d);
+      } catch (_) {
+        return d.toDateString();
+      }
+    }
+
+    function renderCalendar() {
+      const m = I18N[currentLang].modal;
+      const loc = m.locale || 'fr-FR';
+
+      const viewDate = new Date(calViewYear, calViewMonth, 1);
+      try {
+        calMonthEl.textContent = new Intl.DateTimeFormat(loc, { month: 'long', year: 'numeric' }).format(viewDate);
+      } catch (_) {
+        calMonthEl.textContent = `${calViewMonth + 1} / ${calViewYear}`;
+      }
+
+      const isCurrentMonth = calViewYear === todayBase.getFullYear() && calViewMonth === todayBase.getMonth();
+      calPrevBtn.disabled = isCurrentMonth;
+
+      // Localized weekday headers starting Monday
+      calDowEl.innerHTML = '';
+      const mondayRef = new Date(2024, 0, 1); // Monday
+      for (let i = 0; i < 7; i++) {
+        const wd = new Date(mondayRef.getTime());
+        wd.setDate(mondayRef.getDate() + i);
+        const sp = document.createElement('span');
+        try {
+          sp.textContent = new Intl.DateTimeFormat(loc, { weekday: 'short' }).format(wd).replace('.', '');
+        } catch (_) {
+          sp.textContent = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'][i];
+        }
+        calDowEl.appendChild(sp);
+      }
+
+      // Month grid (Monday = 0 .. Sunday = 6)
+      calGridEl.innerHTML = '';
+      const firstDow = (viewDate.getDay() + 6) % 7;
+      const daysInMonth = new Date(calViewYear, calViewMonth + 1, 0).getDate();
+
+      for (let i = 0; i < firstDow; i++) {
+        const empty = document.createElement('div');
+        empty.className = 'cal-empty';
+        calGridEl.appendChild(empty);
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const cellDate = new Date(calViewYear, calViewMonth, day);
+        const isPast = cellDate < todayBase;
+        const isSunday = cellDate.getDay() === 0;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'cal-day';
+        btn.textContent = String(day);
+        if (sameDay(cellDate, todayBase)) btn.classList.add('today');
+        if (sameDay(cellDate, selectedDate)) btn.classList.add('selected');
+        if (isPast || isSunday) {
+          btn.disabled = true;
+        } else {
+          btn.addEventListener('click', () => {
+            selectedDate = cellDate;
+            if (!selectedSlot) selectedSlot = TIME_SLOTS[1];
+            bErr.style.display = 'none';
+            renderCalendar();
+          });
+        }
+        calGridEl.appendChild(btn);
+      }
+
+      // Time slots
+      calSlotsEl.innerHTML = '';
+      TIME_SLOTS.forEach((slot) => {
+        const sb = document.createElement('button');
+        sb.type = 'button';
+        sb.className = 'slot-btn' + (slot === selectedSlot ? ' selected' : '');
+        sb.textContent = slot;
+        sb.addEventListener('click', () => {
+          selectedSlot = slot;
+          bErr.style.display = 'none';
+          renderCalendar();
+        });
+        calSlotsEl.appendChild(sb);
+      });
+
+      if (selectedDate && selectedSlot) {
+        calPickedEl.textContent = `${m.pickedPrefix} ${formatSelectedDate(selectedDate, loc)} · ${selectedSlot}`;
+      } else {
+        calPickedEl.textContent = m.pickPrompt;
+      }
+
+      if (lastBookedSummary && bDone.style.display === 'block') {
+        const opt = bService.querySelector(`option[value="${lastBookedSummary.serviceVal}"]`);
+        const sLabel = opt ? opt.textContent : '';
+        bDoneMeta.textContent = `${formatSelectedDate(lastBookedSummary.date, loc)} · ${lastBookedSummary.slot}${sLabel ? ' — ' + sLabel : ''}`;
+      }
+    }
+
+    calPrevBtn.addEventListener('click', () => {
+      if (calViewYear === todayBase.getFullYear() && calViewMonth === todayBase.getMonth()) return;
+      calViewMonth--;
+      if (calViewMonth < 0) { calViewMonth = 11; calViewYear--; }
+      renderCalendar();
+    });
+    calNextBtn.addEventListener('click', () => {
+      calViewMonth++;
+      if (calViewMonth > 11) { calViewMonth = 0; calViewYear++; }
+      renderCalendar();
+    });
+
+    renderCalendar();
 
     function openModal() {
       bDone.style.display = 'none';
       form.style.display = 'grid';
       bErr.style.display = 'none';
+      renderCalendar();
       modal.classList.add('open');
       setTimeout(() => bName.focus(), 60);
     }
@@ -1884,10 +4320,19 @@
       const name = bName.value.trim();
       const contact = bContact.value.trim();
       const validContact = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact) || /^[+\d\s().-]{7,}$/.test(contact);
-      if (name.length < 2 || !validContact) {
+      if (name.length < 2 || !validContact || !selectedDate || !selectedSlot) {
         bErr.style.display = 'block';
         return;
       }
+      const m = I18N[currentLang].modal;
+      const loc = m.locale || 'fr-FR';
+      const opt = bService.options[bService.selectedIndex];
+      lastBookedSummary = {
+        date: new Date(selectedDate.getTime()),
+        slot: selectedSlot,
+        serviceVal: bService.value
+      };
+      bDoneMeta.textContent = `${formatSelectedDate(lastBookedSummary.date, loc)} · ${lastBookedSummary.slot}${opt ? ' — ' + opt.textContent : ''}`;
       bErr.style.display = 'none';
       form.style.display = 'none';
       bDone.style.display = 'block';
@@ -1932,6 +4377,807 @@
         else target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
       });
     });
+
+    /* ── MediDental Clinic Presentation CMS (localStorage, FR) ── */
+    const CMS_KEY = 'medidental_clinic_cms_v1';
+    const DEFAULT_DENTIST_PHOTO = '/src/assets/images/hero_dentist_1798332035213.jpg';
+
+    const PROD_CATEGORIES = [
+      { id: 'materiaux', label: 'Matériaux dentaires' },
+      { id: 'instruments', label: 'Instruments dentaires' },
+      { id: 'equipements', label: 'Équipements dentaires' },
+      { id: 'implants', label: 'Implants et prothèses' },
+      { id: 'hygiene', label: 'Hygiène bucco-dentaire' },
+      { id: 'technologies', label: 'Technologies modernes' }
+    ];
+
+    const CLINIC_DEPTS = [
+      { id: 'accueil', label: 'Accueil et réception' },
+      { id: 'attente', label: "Salle d'attente" },
+      { id: 'soins', label: 'Salle de soins dentaires' },
+      { id: 'consultation', label: 'Salle de consultation' },
+      { id: 'sterilisation', label: 'Espace de stérilisation' },
+      { id: 'equipements', label: 'Équipements médicaux' },
+      { id: 'autres', label: 'Autres espaces du cabinet' }
+    ];
+
+    const SVC_ICONS = {
+      soins: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-1.4 0-2.5.9-3.9.9C6 3.9 4.5 5.6 4.5 8.1c0 3 1.5 5.4 2.5 8.9.4 1.6 1.2 2.4 2.1 2.4 1 0 1.4-1.8 2-3.9.3-.9 1.5-.9 1.8 0 .6 2.1 1 3.9 2 3.9.9 0 1.7-.8 2.1-2.4 1-3.5 2.5-5.9 2.5-8.9 0-2.5-1.5-4.2-3.6-4.2-1.4 0-2.5-.9-3.9-.9Z"/></svg>',
+      detartrage: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 14 8l5.5 2-5.5 2-2 5.5-2-5.5L4.5 10 10 8l2-5.5Z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z"/></svg>',
+      blanchiment: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+      esthetique: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3Z"/></svg>',
+      implant: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/><path d="M9 10h6l-.8 9.2a1 1 0 0 1-1 .8h-2.4a1 1 0 0 1-1-.8L9 10Z"/><path d="M8.5 13.5h7M9 16.5h6"/></svg>',
+      ortho: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="8" rx="4"/><path d="M8 8v8M12 8v8M16 8v8"/></svg>',
+      prothese: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 16 0v3a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-3Z"/><path d="M8 12v6M12 12v6M16 12v6"/></svg>',
+      gencives: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>'
+    };
+
+    const PILLAR_ICONS = {
+      care: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8Z"/></svg>',
+      philo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l2.5 2.5"/></svg>',
+      quality: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>'
+    };
+
+    function esc(s) {
+      return String(s == null ? '' : s)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+    function safeUrl(u) {
+      const s = String(u || '').trim();
+      if (/^(https?:\/\/|\/|data:image\/)/i.test(s)) return s;
+      return '';
+    }
+    function compressImageFile(file, maxW, quality, cb) {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const scale = img.width > maxW ? maxW / img.width : 1;
+          const cv = document.createElement('canvas');
+          cv.width = Math.round(img.width * scale);
+          cv.height = Math.round(img.height * scale);
+          cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+          cb(cv.toDataURL('image/jpeg', quality));
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function getDefaultCMS() {
+      return {
+        dentist: {
+          visible: true,
+          sectionTitle: 'Votre dentiste, à votre écoute.',
+          photo: DEFAULT_DENTIST_PHOTO,
+          fullName: '[Nom complet du dentiste]',
+          bio: "[Présentez ici le dentiste de MediDental : son parcours, son attention portée à chaque patient et la relation de confiance construite au fil des consultations. Modifiable depuis « Gérer le contenu ».]",
+          approach: "Une écoute attentive avant chaque acte, des explications claires à chaque étape et une prise en charge respectueuse de votre rythme.",
+          philosophy: "Chaque sourire mérite une attention particulière. Mon objectif est de vous offrir des soins dentaires de qualité dans un environnement chaleureux, moderne et rassurant.",
+          commitment: "Priorité absolue au confort du patient, à la douceur des soins et à la rigueur médicale dans un cadre apaisant."
+        },
+        servicesMeta: {
+          title: 'Nos Services',
+          sub: 'Des soins adaptés à chaque sourire, réalisés avec douceur et transparence.'
+        },
+        services: [
+          { id: 'sv1', name: 'Soins dentaires', short: 'Bilans complets et traitements conservateurs pour préserver la santé durable de vos dents.', detail: 'Diagnostic précis, soins des caries et restaurations respectueuses de la dent naturelle, dans une atmosphère calme et rassurante.', img: '', icon: 'soins', visible: true },
+          { id: 'sv2', name: 'Détartrage', short: 'Nettoyage doux et polissage complet pour des dents saines et des gencives apaisées.', detail: 'Élimination en douceur du tartre et des dépôts superficiels afin de prévenir les inflammations et préserver la fraîcheur bucco-dentaire.', img: IMAGES.hygiene, icon: 'detartrage', visible: true },
+          { id: 'sv3', name: 'Blanchiment dentaire', short: "Éclaircissement maîtrisé pour raviver naturellement la luminosité de votre sourire.", detail: "Protocole encadré et personnalisé au cabinet, respectueux de l'émail et adapté à la teinte souhaitée.", img: '', icon: 'blanchiment', visible: true },
+          { id: 'sv4', name: 'Esthétique dentaire', short: "Restaurations harmonieuses et facettes sur mesure pour sublimer l'équilibre de votre sourire.", detail: "Étude esthétique personnalisée tenant compte de la forme naturelle des dents et des traits de votre visage.", img: IMAGES.cosmetic, icon: 'esthetique', visible: true },
+          { id: 'sv5', name: 'Implantologie', short: "Remplacement fiable et esthétique des dents absentes grâce à une planification soignée.", detail: "Prise en charge précise visant un résultat naturel, confortable et durable pour retrouver une mastication sereine.", img: IMAGES.implants, icon: 'implant', visible: true },
+          { id: 'sv6', name: 'Orthodontie', short: "Alignement discret et progressif adapté aux besoins de l'enfant comme de l'adulte.", detail: "Suivi attentif et solutions modernes pensées pour harmoniser le sourire au quotidien avec confort.", img: IMAGES.orthodontics, icon: 'ortho', visible: true },
+          { id: 'sv7', name: 'Prothèses dentaires', short: 'Solutions fixes ou amovibles conçues pour retrouver confort, fonction et naturel.', detail: 'Adaptation minutieuse et matériaux esthétiques pour un rendu harmonieux et confortable jour après jour.', img: '', icon: 'prothese', visible: true },
+          { id: 'sv8', name: 'Soins des gencives', short: 'Prévention et traitement des sensibilités et inflammations gingivales.', detail: 'Accompagnement préventif et soins ciblés pour protéger durablement les tissus qui soutiennent vos dents.', img: '', icon: 'gencives', visible: true }
+        ],
+        productsMeta: {
+          title: 'Nos Produits et Technologies',
+          sub: 'Les matériaux, instruments et équipements utilisés au quotidien dans notre cabinet.'
+        },
+        products: [
+          { id: 'p1', category: 'technologies', name: 'Scanner numérique intra-oral', brand: '[Marque / Fabricant]', desc: 'Empreintes optiques rapides et confortables sans pâte traditionnelle.', usage: 'Utilisé pour le diagnostic visuel, le suivi et la planification précise des soins.', img: IMAGES.orthodontics, visible: true },
+          { id: 'p2', category: 'equipements', name: 'Unité de soins & imagerie clinique', brand: '[Marque / Fabricant]', desc: 'Équipement ergonomique permettant des consultations fluides et une visibilité optimale.', usage: 'Utilisé lors des examens, soins quotidiens et suivis implantaires.', img: IMAGES.implants, visible: true },
+          { id: 'p3', category: 'materiaux', name: '[Matériau dentaire]', brand: '[Marque / Fabricant]', desc: 'Description courte à compléter depuis l’administration avec le matériau réel utilisé.', usage: '[Précisez comment ce matériau est utilisé au cabinet.]', img: '', visible: true },
+          { id: 'p4', category: 'instruments', name: '[Instrument dentaire]', brand: '[Marque / Fabricant]', desc: 'Description courte à compléter depuis l’administration avec vos instruments réels.', usage: '[Précisez son usage clinique au cabinet.]', img: '', visible: true },
+          { id: 'p5', category: 'implants', name: '[Système implantaire / prothétique]', brand: '[Marque / Fabricant]', desc: 'Renseignez ici uniquement les gammes réellement utilisées par le cabinet.', usage: '[Précisez les indications cliniques au cabinet.]', img: '', visible: true },
+          { id: 'p6', category: 'hygiene', name: '[Produit d’hygiène bucco-dentaire]', brand: '[Marque / Fabricant]', desc: 'Espace réservé aux produits d’hygiène et de stérilisation confirmés du cabinet.', usage: '[Précisez son utilisation en prévention ou hygiène.]', img: '', visible: true }
+        ],
+        partnersMeta: {
+          title: 'Nos Partenaires',
+          sub: 'Les laboratoires, fournisseurs et partenaires qui accompagnent notre exigence qualité.'
+        },
+        partners: [
+          { id: 'pa1', name: '[Nom du partenaire / laboratoire]', desc: 'Ajoutez ici uniquement les laboratoires, fournisseurs ou partenaires confirmés de MediDental.', url: '', logo: '', visible: true },
+          { id: 'pa2', name: '[Nom du fournisseur / marque]', desc: 'Modifiez ou supprimez cette carte depuis l’onglet Partenaires de l’administration.', url: '', logo: '', visible: true }
+        ],
+        galleryMeta: {
+          title: 'Notre Cabinet',
+          sub: 'Découvrez nos espaces pensés pour votre sérénité, votre confort et votre sécurité.'
+        },
+        gallery: [
+          { id: 'g1', dept: 'accueil', title: 'Accueil et réception', desc: 'Un espace lumineux et apaisant pensé pour vous accueillir sereinement dès votre arrivée.', img: IMAGES.hygiene, pos: '78% 50%', visible: true },
+          { id: 'g2', dept: 'attente', title: "Salle d'attente", desc: 'Un cadre calme et chaleureux aux teintes douces avant votre consultation.', img: IMAGES.hygiene, pos: '90% 50%', visible: true },
+          { id: 'g3', dept: 'soins', title: 'Salle de soins dentaires', desc: 'Une salle lumineuse dédiée aux soins quotidiens et esthétiques dans un confort optimal.', img: IMAGES.cosmetic, pos: '50% 50%', visible: true },
+          { id: 'g4', dept: 'consultation', title: 'Salle de consultation', desc: 'Un moment d’échange privilégié pour comprendre vos besoins et planifier vos soins.', img: DEFAULT_DENTIST_PHOTO, pos: '72% 22%', visible: true },
+          { id: 'g5', dept: 'equipements', title: 'Équipements médicaux', desc: 'Des équipements modernes sélectionnés pour la précision et le confort du patient.', img: IMAGES.implants, pos: '50% 50%', visible: true },
+          { id: 'g6', dept: 'sterilisation', title: 'Espace de stérilisation', desc: 'Importez une photographie réelle de votre espace de stérilisation depuis l’administration.', img: IMAGES.orthodontics, pos: '50% 50%', visible: true }
+        ]
+      };
+    }
+
+    function loadCMS() {
+      const def = getDefaultCMS();
+      try {
+        const raw = localStorage.getItem(CMS_KEY);
+        if (!raw) return def;
+        const p = JSON.parse(raw);
+        if (!p || typeof p !== 'object') return def;
+        return {
+          dentist: { ...def.dentist, ...(p.dentist || {}) },
+          servicesMeta: { ...def.servicesMeta, ...(p.servicesMeta || {}) },
+          services: Array.isArray(p.services) ? p.services : def.services,
+          productsMeta: { ...def.productsMeta, ...(p.productsMeta || {}) },
+          products: Array.isArray(p.products) ? p.products : def.products,
+          partnersMeta: { ...def.partnersMeta, ...(p.partnersMeta || {}) },
+          partners: Array.isArray(p.partners) ? p.partners : def.partners,
+          galleryMeta: { ...def.galleryMeta, ...(p.galleryMeta || {}) },
+          gallery: Array.isArray(p.gallery) ? p.gallery : def.gallery
+        };
+      } catch (_) {
+        return def;
+      }
+    }
+
+    function saveCMS(data) {
+      try { localStorage.setItem(CMS_KEY, JSON.stringify(data)); } catch (_) {}
+    }
+
+    let cmsData = loadCMS();
+    let activeTechCat = 'all';
+    let activeClinicDept = 'all';
+    let lightboxItems = [];
+    let lightboxIndex = 0;
+
+    function prodCatLabel(id) {
+      const f = PROD_CATEGORIES.find((c) => c.id === id);
+      return f ? f.label : id;
+    }
+    function deptLabel(id) {
+      const f = CLINIC_DEPTS.find((d) => d.id === id);
+      return f ? f.label : id;
+    }
+
+    /* Render 1: Dentist */
+    function renderDentist() {
+      const sec = document.getElementById('dentiste');
+      const root = document.getElementById('dentistRoot');
+      const titleEl = document.getElementById('dentistSectionTitle');
+      if (!sec || !root) return;
+      const d = cmsData.dentist;
+      titleEl.textContent = d.sectionTitle || 'Votre dentiste, à votre écoute.';
+      if (d.visible === false) {
+        root.innerHTML = '<div class="md-empty">Cette section est actuellement masquée dans l’administration.</div>';
+        return;
+      }
+      const photo = safeUrl(d.photo);
+      root.innerHTML = `
+        <div class="dp-card${photo ? '' : ' no-photo'}">
+          ${photo ? `<div class="dp-photo"><img src="${esc(photo)}" alt="${esc(d.fullName)}" decoding="async" /></div>` : ''}
+          <div>
+            <span class="dp-kicker">MediDental</span>
+            <h3 class="dp-name">${esc(d.fullName)}</h3>
+            <p class="dp-bio">${esc(d.bio)}</p>
+            <div class="dp-actions">
+              <button type="button" class="dp-primary-btn" data-cms-book>Prendre rendez-vous</button>
+              <a href="#notre-cabinet" class="ns-link" style="margin-top:0;">Visiter le cabinet →</a>
+            </div>
+          </div>
+        </div>
+        <div class="dp-pillars">
+          <article class="dp-pillar">
+            <div class="dp-pillar-icon" aria-hidden="true">${PILLAR_ICONS.care}</div>
+            <h3>Approche de soin</h3>
+            <p>${esc(d.approach)}</p>
+          </article>
+          <article class="dp-pillar">
+            <div class="dp-pillar-icon" aria-hidden="true">${PILLAR_ICONS.philo}</div>
+            <h3>Expérience &amp; philosophie</h3>
+            <p>${esc(d.philosophy)}</p>
+          </article>
+          <article class="dp-pillar">
+            <div class="dp-pillar-icon" aria-hidden="true">${PILLAR_ICONS.quality}</div>
+            <h3>Confort &amp; qualité</h3>
+            <p>${esc(d.commitment)}</p>
+          </article>
+        </div>
+      `;
+      root.querySelector('[data-cms-book]')?.addEventListener('click', openModal);
+    }
+
+    /* Render 2: Nos Services */
+    const svcDetailModal = document.getElementById('serviceDetailModal');
+    const svcDetailMedia = document.getElementById('svcDetailMedia');
+    const svcDetailTitle = document.getElementById('svcDetailTitle');
+    const svcDetailDesc = document.getElementById('svcDetailDesc');
+
+    function openServiceDetail(svc) {
+      const imgUrl = safeUrl(svc.img);
+      svcDetailMedia.innerHTML = imgUrl
+        ? `<img src="${esc(imgUrl)}" alt="${esc(svc.name)}" />`
+        : `<div class="ns-icon-fallback">${SVC_ICONS[svc.icon] || SVC_ICONS.soins}</div>`;
+      svcDetailTitle.textContent = svc.name;
+      svcDetailDesc.textContent = svc.detail || svc.short;
+      svcDetailModal.classList.add('open');
+    }
+    function closeServiceDetail() { svcDetailModal.classList.remove('open'); }
+    document.getElementById('closeSvcDetail').addEventListener('click', closeServiceDetail);
+    document.getElementById('svcDetailCloseBtn').addEventListener('click', closeServiceDetail);
+    document.getElementById('svcDetailBook').addEventListener('click', () => { closeServiceDetail(); openModal(); });
+    svcDetailModal.addEventListener('click', (e) => { if (e.target === svcDetailModal) closeServiceDetail(); });
+
+    function renderClinicServices() {
+      document.getElementById('servicesSectionTitle').textContent = cmsData.servicesMeta.title || 'Nos Services';
+      document.getElementById('servicesSectionSub').textContent = cmsData.servicesMeta.sub || '';
+      const grid = document.getElementById('clinicServicesGrid');
+      const items = (cmsData.services || []).filter((s) => s.visible !== false);
+      if (!items.length) {
+        grid.innerHTML = '<div class="md-empty" style="grid-column:1/-1;">Aucun service affiché pour le moment. Ajoutez-en depuis « Gérer les services ».</div>';
+        return;
+      }
+      grid.innerHTML = items.map((s, idx) => {
+        const imgUrl = safeUrl(s.img);
+        const pos = s.img === IMAGES.hygiene ? 'object-position:78% 50%;' : '';
+        return `
+          <article class="ns-card">
+            <div class="ns-media">
+              ${imgUrl
+                ? `<img src="${esc(imgUrl)}" alt="${esc(s.name)}" style="${pos}" loading="lazy" />`
+                : `<div class="ns-icon-fallback" aria-hidden="true">${SVC_ICONS[s.icon] || SVC_ICONS.soins}</div>`}
+            </div>
+            <div class="ns-body">
+              <h3>${esc(s.name)}</h3>
+              <p>${esc(s.short)}</p>
+              <button type="button" class="ns-link" data-svc-idx="${idx}">Découvrir →</button>
+            </div>
+          </article>`;
+      }).join('');
+      grid.querySelectorAll('[data-svc-idx]').forEach((btn) => {
+        btn.addEventListener('click', () => openServiceDetail(items[Number(btn.getAttribute('data-svc-idx'))]));
+      });
+    }
+
+    /* Render 3: Products & Technologies */
+    function renderTechnologies() {
+      document.getElementById('techSectionTitle').textContent = cmsData.productsMeta.title || 'Nos Produits et Technologies';
+      document.getElementById('techSectionSub').textContent = cmsData.productsMeta.sub || '';
+      const filtersEl = document.getElementById('techFilters');
+      const grid = document.getElementById('techGrid');
+      const visibleAll = (cmsData.products || []).filter((p) => p.visible !== false);
+
+      const chipData = [{ id: 'all', label: 'Tous' }, ...PROD_CATEGORIES];
+      filtersEl.innerHTML = chipData.map((c) => `
+        <button type="button" class="md-chip${activeTechCat === c.id ? ' active' : ''}" data-tech-cat="${esc(c.id)}">${esc(c.label)}</button>
+      `).join('');
+      filtersEl.querySelectorAll('[data-tech-cat]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeTechCat = btn.getAttribute('data-tech-cat');
+          renderTechnologies();
+        });
+      });
+
+      const list = activeTechCat === 'all' ? visibleAll : visibleAll.filter((p) => p.category === activeTechCat);
+      if (!list.length) {
+        grid.innerHTML = '<div class="md-empty" style="grid-column:1/-1;">Aucun élément dans cette catégorie pour le moment.</div>';
+        return;
+      }
+      grid.innerHTML = list.map((p) => {
+        const imgUrl = safeUrl(p.img);
+        return `
+          <article class="pt-card">
+            <div class="pt-img">
+              ${imgUrl
+                ? `<img src="${esc(imgUrl)}" alt="${esc(p.name)}" loading="lazy" />`
+                : `<div class="pt-img-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10.5" r="1.5"/><path d="m21 16-5-5L5 19"/></svg><span>Photo à importer</span></div>`}
+              <span class="pt-cat">${esc(prodCatLabel(p.category))}</span>
+            </div>
+            <div class="pt-body">
+              <span class="pt-brand">${esc(p.brand || '[Marque / Fabricant]')}</span>
+              <h3>${esc(p.name)}</h3>
+              <p>${esc(p.desc)}</p>
+              <div class="pt-usage"><strong>Utilisation au cabinet :</strong> ${esc(p.usage)}</div>
+            </div>
+          </article>`;
+      }).join('');
+    }
+
+    /* Render 4: Partners */
+    function renderPartners() {
+      document.getElementById('partnersSectionTitle').textContent = cmsData.partnersMeta.title || 'Nos Partenaires';
+      document.getElementById('partnersSectionSub').textContent = cmsData.partnersMeta.sub || '';
+      const grid = document.getElementById('partnersGrid');
+      const items = (cmsData.partners || []).filter((p) => p.visible !== false);
+      if (!items.length) {
+        grid.innerHTML = '<div class="md-empty" style="grid-column:1/-1;">Aucun partenaire affiché pour le moment.</div>';
+        return;
+      }
+      grid.innerHTML = items.map((p) => {
+        const logoUrl = safeUrl(p.logo);
+        const siteUrl = /^https?:\/\//i.test(String(p.url || '').trim()) ? p.url.trim() : '';
+        const initials = String(p.name || 'MD').replace(/[\[\]]/g, '').trim().slice(0, 2).toUpperCase();
+        return `
+          <article class="pr-card">
+            <div class="pr-logo-box">
+              ${logoUrl
+                ? `<img src="${esc(logoUrl)}" alt="${esc(p.name)}" loading="lazy" />`
+                : `<span class="pr-monogram">${esc(initials)} · LOGO</span>`}
+            </div>
+            <h3>${esc(p.name)}</h3>
+            <p>${esc(p.desc)}</p>
+            ${siteUrl ? `<a class="pr-link" href="${esc(siteUrl)}" target="_blank" rel="noopener noreferrer">Visiter le site →</a>` : ''}
+          </article>`;
+      }).join('');
+    }
+
+    /* Render 5: Clinic Gallery + Lightbox */
+    const lbBackdrop = document.getElementById('galleryLightbox');
+    const lbImg = document.getElementById('lbImg');
+    const lbTitle = document.getElementById('lbTitle');
+    const lbDesc = document.getElementById('lbDesc');
+    const lbCounter = document.getElementById('lbCounter');
+
+    function showLightboxAt(idx) {
+      if (!lightboxItems.length) return;
+      lightboxIndex = (idx + lightboxItems.length) % lightboxItems.length;
+      const item = lightboxItems[lightboxIndex];
+      const imgUrl = safeUrl(item.img) || DEFAULT_DENTIST_PHOTO;
+      lbImg.src = imgUrl;
+      lbImg.alt = item.title || deptLabel(item.dept);
+      lbTitle.textContent = item.title || deptLabel(item.dept);
+      lbDesc.textContent = item.desc || '';
+      lbCounter.textContent = `${lightboxIndex + 1} / ${lightboxItems.length}`;
+      lbBackdrop.classList.add('open');
+    }
+    function closeLightbox() { lbBackdrop.classList.remove('open'); }
+    document.getElementById('lbClose').addEventListener('click', closeLightbox);
+    document.getElementById('lbPrev').addEventListener('click', () => showLightboxAt(lightboxIndex - 1));
+    document.getElementById('lbNext').addEventListener('click', () => showLightboxAt(lightboxIndex + 1));
+    lbBackdrop.addEventListener('click', (e) => { if (e.target === lbBackdrop) closeLightbox(); });
+    window.addEventListener('keydown', (e) => {
+      if (lbBackdrop.classList.contains('open')) {
+        if (e.key === 'Escape') closeLightbox();
+        else if (e.key === 'ArrowLeft') showLightboxAt(lightboxIndex - 1);
+        else if (e.key === 'ArrowRight') showLightboxAt(lightboxIndex + 1);
+      } else if (e.key === 'Escape' && svcDetailModal.classList.contains('open')) {
+        closeServiceDetail();
+      }
+    });
+
+    function renderClinicGallery() {
+      document.getElementById('gallerySectionTitle').textContent = cmsData.galleryMeta.title || 'Notre Cabinet';
+      document.getElementById('gallerySectionSub').textContent = cmsData.galleryMeta.sub || '';
+      const filtersEl = document.getElementById('clinicFilters');
+      const grid = document.getElementById('clinicGalleryGrid');
+      const visibleAll = (cmsData.gallery || []).filter((g) => g.visible !== false);
+
+      const chipData = [{ id: 'all', label: 'Tous' }, ...CLINIC_DEPTS];
+      filtersEl.innerHTML = chipData.map((d) => `
+        <button type="button" class="md-chip${activeClinicDept === d.id ? ' active' : ''}" data-dept="${esc(d.id)}">${esc(d.label)}</button>
+      `).join('');
+      filtersEl.querySelectorAll('[data-dept]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeClinicDept = btn.getAttribute('data-dept');
+          renderClinicGallery();
+        });
+      });
+
+      const list = activeClinicDept === 'all' ? visibleAll : visibleAll.filter((g) => g.dept === activeClinicDept);
+      lightboxItems = list;
+      if (!list.length) {
+        grid.innerHTML = '<div class="md-empty" style="grid-column:1/-1;">Aucune photographie dans cet espace pour le moment.</div>';
+        return;
+      }
+      grid.innerHTML = list.map((g, idx) => {
+        const imgUrl = safeUrl(g.img) || DEFAULT_DENTIST_PHOTO;
+        const pos = g.pos || (g.img === IMAGES.hygiene ? '78% 50%' : '50% 50%');
+        return `
+          <button type="button" class="cg-card" data-lb-idx="${idx}">
+            <div class="cg-img-wrap">
+              <img src="${esc(imgUrl)}" alt="${esc(g.title)}" style="object-position:${esc(pos)};" loading="lazy" />
+              <span class="cg-dept-tag">${esc(deptLabel(g.dept))}</span>
+            </div>
+            <div class="cg-body">
+              <h3>${esc(g.title || deptLabel(g.dept))}</h3>
+              <p>${esc(g.desc)}</p>
+            </div>
+          </button>`;
+      }).join('');
+      grid.querySelectorAll('[data-lb-idx]').forEach((btn) => {
+        btn.addEventListener('click', () => showLightboxAt(Number(btn.getAttribute('data-lb-idx'))));
+      });
+    }
+
+    function renderAllClinicSections() {
+      renderDentist();
+      renderClinicServices();
+      renderTechnologies();
+      renderPartners();
+      renderClinicGallery();
+    }
+    renderAllClinicSections();
+
+    /* ── Extended Admin CMS Modal ── */
+    const adminModal = document.getElementById('adminModal');
+    const admTabs = Array.from(document.querySelectorAll('.admin-tab'));
+    const admPanels = {
+      dentist: document.getElementById('adminPanelDentist'),
+      services: document.getElementById('adminPanelServices'),
+      products: document.getElementById('adminPanelProducts'),
+      partners: document.getElementById('adminPanelPartners'),
+      gallery: document.getElementById('adminPanelGallery')
+    };
+    const admSavedMsg = document.getElementById('admSavedMsg');
+    let cmsDraft = null;
+
+    function switchAdminTab(tabName) {
+      admTabs.forEach((t) => t.classList.toggle('active', t.getAttribute('data-admin-tab') === tabName));
+      Object.keys(admPanels).forEach((k) => admPanels[k].classList.toggle('active', k === tabName));
+    }
+
+    function renderAdminServices() {
+      const box = document.getElementById('admServicesList');
+      box.innerHTML = '';
+      cmsDraft.services.forEach((s, idx) => {
+        const card = document.createElement('div');
+        card.className = 'admin-item-card';
+        const thumb = safeUrl(s.img);
+        card.innerHTML = `
+          <div class="admin-item-head">
+            <label class="vis-lbl"><input type="checkbox" data-k="visible" ${s.visible !== false ? 'checked' : ''} /><span>Afficher</span></label>
+            <button type="button" class="admin-danger-btn" data-rm>Supprimer</button>
+          </div>
+          <div class="admin-grid-2">
+            <label><span>Nom du service</span><input type="text" data-k="name" value="${esc(s.name)}" /></label>
+            <label><span>Icône (si pas d'image)</span>
+              <select data-k="icon">
+                ${Object.keys(SVC_ICONS).map((k) => `<option value="${k}"${s.icon === k ? ' selected' : ''}>${k}</option>`).join('')}
+              </select>
+            </label>
+          </div>
+          <label><span>Description courte</span><input type="text" data-k="short" value="${esc(s.short)}" /></label>
+          <label><span>Détails (fenêtre Découvrir)</span><textarea rows="2" data-k="detail">${esc(s.detail || '')}</textarea></label>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            ${thumb ? `<img class="admin-thumb-preview" src="${esc(thumb)}" alt="" />` : ''}
+            <label class="admin-file-btn"><span>Importer une image</span><input type="file" accept="image/*" hidden data-up /></label>
+            ${thumb ? `<button type="button" class="admin-sec-btn" data-clr>Retirer l'image</button>` : ''}
+          </div>
+        `;
+        card.querySelectorAll('[data-k]').forEach((el) => {
+          const k = el.getAttribute('data-k');
+          el.addEventListener(el.type === 'checkbox' ? 'change' : 'input', () => { s[k] = el.type === 'checkbox' ? el.checked : el.value; });
+          if (el.tagName === 'SELECT') el.addEventListener('change', () => { s[k] = el.value; });
+        });
+        card.querySelector('[data-up]').addEventListener('change', (e) => {
+          const f = e.target.files?.[0];
+          if (f) compressImageFile(f, 640, 0.8, (url) => { s.img = url; renderAdminServices(); });
+        });
+        card.querySelector('[data-clr]')?.addEventListener('click', () => { s.img = ''; renderAdminServices(); });
+        card.querySelector('[data-rm]').addEventListener('click', () => { cmsDraft.services.splice(idx, 1); renderAdminServices(); });
+        box.appendChild(card);
+      });
+    }
+
+    function renderAdminProducts() {
+      const box = document.getElementById('admProductsList');
+      box.innerHTML = '';
+      cmsDraft.products.forEach((p, idx) => {
+        const card = document.createElement('div');
+        card.className = 'admin-item-card';
+        const thumb = safeUrl(p.img);
+        card.innerHTML = `
+          <div class="admin-item-head">
+            <label class="vis-lbl"><input type="checkbox" data-k="visible" ${p.visible !== false ? 'checked' : ''} /><span>Afficher</span></label>
+            <button type="button" class="admin-danger-btn" data-rm>Supprimer</button>
+          </div>
+          <div class="admin-grid-3">
+            <label><span>Catégorie</span>
+              <select data-k="category">
+                ${PROD_CATEGORIES.map((c) => `<option value="${c.id}"${p.category === c.id ? ' selected' : ''}>${esc(c.label)}</option>`).join('')}
+              </select>
+            </label>
+            <label><span>Nom du produit / équipement</span><input type="text" data-k="name" value="${esc(p.name)}" /></label>
+            <label><span>Marque / Fabricant</span><input type="text" data-k="brand" value="${esc(p.brand)}" /></label>
+          </div>
+          <label><span>Description courte</span><input type="text" data-k="desc" value="${esc(p.desc)}" /></label>
+          <label><span>Utilisation au cabinet</span><input type="text" data-k="usage" value="${esc(p.usage)}" /></label>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            ${thumb ? `<img class="admin-thumb-preview" src="${esc(thumb)}" alt="" />` : ''}
+            <label class="admin-file-btn"><span>Importer une photo</span><input type="file" accept="image/*" hidden data-up /></label>
+            ${thumb ? `<button type="button" class="admin-sec-btn" data-clr>Retirer la photo</button>` : ''}
+          </div>
+        `;
+        card.querySelectorAll('[data-k]').forEach((el) => {
+          const k = el.getAttribute('data-k');
+          el.addEventListener(el.type === 'checkbox' ? 'change' : 'input', () => { p[k] = el.type === 'checkbox' ? el.checked : el.value; });
+          if (el.tagName === 'SELECT') el.addEventListener('change', () => { p[k] = el.value; });
+        });
+        card.querySelector('[data-up]').addEventListener('change', (e) => {
+          const f = e.target.files?.[0];
+          if (f) compressImageFile(f, 640, 0.8, (url) => { p.img = url; renderAdminProducts(); });
+        });
+        card.querySelector('[data-clr]')?.addEventListener('click', () => { p.img = ''; renderAdminProducts(); });
+        card.querySelector('[data-rm]').addEventListener('click', () => { cmsDraft.products.splice(idx, 1); renderAdminProducts(); });
+        box.appendChild(card);
+      });
+    }
+
+    function renderAdminPartners() {
+      const box = document.getElementById('admPartnersList');
+      box.innerHTML = '';
+      cmsDraft.partners.forEach((p, idx) => {
+        const card = document.createElement('div');
+        card.className = 'admin-item-card';
+        const thumb = safeUrl(p.logo);
+        card.innerHTML = `
+          <div class="admin-item-head">
+            <label class="vis-lbl"><input type="checkbox" data-k="visible" ${p.visible !== false ? 'checked' : ''} /><span>Afficher</span></label>
+            <button type="button" class="admin-danger-btn" data-rm>Supprimer</button>
+          </div>
+          <div class="admin-grid-2">
+            <label><span>Nom du partenaire</span><input type="text" data-k="name" value="${esc(p.name)}" /></label>
+            <label><span>Site web (https://...)</span><input type="url" data-k="url" value="${esc(p.url || '')}" placeholder="https://" /></label>
+          </div>
+          <label><span>Description courte</span><input type="text" data-k="desc" value="${esc(p.desc)}" /></label>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            ${thumb ? `<img class="admin-thumb-preview" src="${esc(thumb)}" style="object-fit:contain;background:#fff;" alt="" />` : ''}
+            <label class="admin-file-btn"><span>Importer le logo</span><input type="file" accept="image/*" hidden data-up /></label>
+            ${thumb ? `<button type="button" class="admin-sec-btn" data-clr>Retirer le logo</button>` : ''}
+          </div>
+        `;
+        card.querySelectorAll('[data-k]').forEach((el) => {
+          const k = el.getAttribute('data-k');
+          el.addEventListener(el.type === 'checkbox' ? 'change' : 'input', () => { p[k] = el.type === 'checkbox' ? el.checked : el.value; });
+        });
+        card.querySelector('[data-up]').addEventListener('change', (e) => {
+          const f = e.target.files?.[0];
+          if (f) compressImageFile(f, 360, 0.85, (url) => { p.logo = url; renderAdminPartners(); });
+        });
+        card.querySelector('[data-clr]')?.addEventListener('click', () => { p.logo = ''; renderAdminPartners(); });
+        card.querySelector('[data-rm]').addEventListener('click', () => { cmsDraft.partners.splice(idx, 1); renderAdminPartners(); });
+        box.appendChild(card);
+      });
+    }
+
+    function renderAdminGallery() {
+      const box = document.getElementById('admGalleryList');
+      box.innerHTML = '';
+      cmsDraft.gallery.forEach((g, idx) => {
+        const card = document.createElement('div');
+        card.className = 'admin-item-card';
+        const thumb = safeUrl(g.img);
+        card.innerHTML = `
+          <div class="admin-item-head">
+            <label class="vis-lbl"><input type="checkbox" data-k="visible" ${g.visible !== false ? 'checked' : ''} /><span>Afficher</span></label>
+            <button type="button" class="admin-danger-btn" data-rm>Supprimer</button>
+          </div>
+          <div class="admin-grid-2">
+            <label><span>Espace / Département</span>
+              <select data-k="dept">
+                ${CLINIC_DEPTS.map((d) => `<option value="${d.id}"${g.dept === d.id ? ' selected' : ''}>${esc(d.label)}</option>`).join('')}
+              </select>
+            </label>
+            <label><span>Titre affiché</span><input type="text" data-k="title" value="${esc(g.title)}" /></label>
+          </div>
+          <label><span>Description courte</span><input type="text" data-k="desc" value="${esc(g.desc)}" /></label>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            ${thumb ? `<img class="admin-thumb-preview" src="${esc(thumb)}" alt="" />` : ''}
+            <label class="admin-file-btn"><span>Importer une photo</span><input type="file" accept="image/*" hidden data-up /></label>
+          </div>
+        `;
+        card.querySelectorAll('[data-k]').forEach((el) => {
+          const k = el.getAttribute('data-k');
+          el.addEventListener(el.type === 'checkbox' ? 'change' : 'input', () => { g[k] = el.type === 'checkbox' ? el.checked : el.value; });
+          if (el.tagName === 'SELECT') el.addEventListener('change', () => { g[k] = el.value; });
+        });
+        card.querySelector('[data-up]').addEventListener('change', (e) => {
+          const f = e.target.files?.[0];
+          if (f) compressImageFile(f, 820, 0.8, (url) => { g.img = url; g.pos = '50% 50%'; renderAdminGallery(); });
+        });
+        card.querySelector('[data-rm]').addEventListener('click', () => { cmsDraft.gallery.splice(idx, 1); renderAdminGallery(); });
+        box.appendChild(card);
+      });
+    }
+
+    function openAdminModal(initialTab) {
+      cmsDraft = JSON.parse(JSON.stringify(cmsData));
+      admSavedMsg.classList.remove('show');
+      document.getElementById('admDentistSectionTitle').value = cmsDraft.dentist.sectionTitle || '';
+      document.getElementById('admPhotoPreview').src = safeUrl(cmsDraft.dentist.photo) || DEFAULT_DENTIST_PHOTO;
+      document.getElementById('admName').value = cmsDraft.dentist.fullName || '';
+      document.getElementById('admBio').value = cmsDraft.dentist.bio || '';
+      document.getElementById('admApproach').value = cmsDraft.dentist.approach || '';
+      document.getElementById('admPhilosophy').value = cmsDraft.dentist.philosophy || '';
+      document.getElementById('admCommitment').value = cmsDraft.dentist.commitment || '';
+      document.getElementById('admDentistVisible').checked = cmsDraft.dentist.visible !== false;
+      document.getElementById('admServicesTitle').value = cmsDraft.servicesMeta.title || '';
+      document.getElementById('admServicesSub').value = cmsDraft.servicesMeta.sub || '';
+      document.getElementById('admTechTitle').value = cmsDraft.productsMeta.title || '';
+      document.getElementById('admTechSub').value = cmsDraft.productsMeta.sub || '';
+      document.getElementById('admPartnersTitle').value = cmsDraft.partnersMeta.title || '';
+      document.getElementById('admPartnersSub').value = cmsDraft.partnersMeta.sub || '';
+      document.getElementById('admGalleryTitle').value = cmsDraft.galleryMeta.title || '';
+      document.getElementById('admGallerySub').value = cmsDraft.galleryMeta.sub || '';
+      renderAdminServices();
+      renderAdminProducts();
+      renderAdminPartners();
+      renderAdminGallery();
+      switchAdminTab(initialTab && admPanels[initialTab] ? initialTab : 'dentist');
+      adminModal.classList.add('open');
+    }
+
+    function closeAdminModal() { adminModal.classList.remove('open'); }
+    admTabs.forEach((t) => t.addEventListener('click', () => switchAdminTab(t.getAttribute('data-admin-tab'))));
+    document.querySelectorAll('[data-open-admin]').forEach((btn) => {
+      btn.addEventListener('click', () => openAdminModal(btn.getAttribute('data-open-admin') || 'dentist'));
+    });
+    document.getElementById('closeAdmin').addEventListener('click', closeAdminModal);
+    document.getElementById('admCancel').addEventListener('click', closeAdminModal);
+    adminModal.addEventListener('click', (e) => { if (e.target === adminModal) closeAdminModal(); });
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && adminModal.classList.contains('open')) closeAdminModal();
+    });
+
+    document.getElementById('admPhotoInput').addEventListener('change', (e) => {
+      const f = e.target.files?.[0];
+      if (f) compressImageFile(f, 720, 0.82, (url) => {
+        cmsDraft.dentist.photo = url;
+        document.getElementById('admPhotoPreview').src = url;
+      });
+    });
+    document.getElementById('admPhotoReset').addEventListener('click', () => {
+      cmsDraft.dentist.photo = DEFAULT_DENTIST_PHOTO;
+      document.getElementById('admPhotoPreview').src = DEFAULT_DENTIST_PHOTO;
+    });
+
+    document.getElementById('admAddService').addEventListener('click', () => {
+      cmsDraft.services.push({ id: 'sv_' + Date.now(), name: '', short: '', detail: '', img: '', icon: 'soins', visible: true });
+      renderAdminServices();
+    });
+    document.getElementById('admAddProduct').addEventListener('click', () => {
+      cmsDraft.products.push({ id: 'p_' + Date.now(), category: 'technologies', name: '', brand: '', desc: '', usage: '', img: '', visible: true });
+      renderAdminProducts();
+    });
+    document.getElementById('admAddPartner').addEventListener('click', () => {
+      cmsDraft.partners.push({ id: 'pa_' + Date.now(), name: '', desc: '', url: '', logo: '', visible: true });
+      renderAdminPartners();
+    });
+    document.getElementById('admAddGallery').addEventListener('click', () => {
+      cmsDraft.gallery.push({ id: 'g_' + Date.now(), dept: 'autres', title: '', desc: '', img: DEFAULT_DENTIST_PHOTO, pos: '50% 50%', visible: true });
+      renderAdminGallery();
+    });
+
+    document.getElementById('admSave').addEventListener('click', () => {
+      cmsDraft.dentist.sectionTitle = document.getElementById('admDentistSectionTitle').value.trim();
+      cmsDraft.dentist.fullName = document.getElementById('admName').value.trim();
+      cmsDraft.dentist.bio = document.getElementById('admBio').value.trim();
+      cmsDraft.dentist.approach = document.getElementById('admApproach').value.trim();
+      cmsDraft.dentist.philosophy = document.getElementById('admPhilosophy').value.trim();
+      cmsDraft.dentist.commitment = document.getElementById('admCommitment').value.trim();
+      cmsDraft.dentist.visible = document.getElementById('admDentistVisible').checked;
+      cmsDraft.servicesMeta.title = document.getElementById('admServicesTitle').value.trim();
+      cmsDraft.servicesMeta.sub = document.getElementById('admServicesSub').value.trim();
+      cmsDraft.productsMeta.title = document.getElementById('admTechTitle').value.trim();
+      cmsDraft.productsMeta.sub = document.getElementById('admTechSub').value.trim();
+      cmsDraft.partnersMeta.title = document.getElementById('admPartnersTitle').value.trim();
+      cmsDraft.partnersMeta.sub = document.getElementById('admPartnersSub').value.trim();
+      cmsDraft.galleryMeta.title = document.getElementById('admGalleryTitle').value.trim();
+      cmsDraft.galleryMeta.sub = document.getElementById('admGallerySub').value.trim();
+      cmsData = JSON.parse(JSON.stringify(cmsDraft));
+      saveCMS(cmsData);
+      renderAllClinicSections();
+      admSavedMsg.classList.add('show');
+      setTimeout(() => admSavedMsg.classList.remove('show'), 2600);
+    });
+
+    document.getElementById('admResetAll').addEventListener('click', () => {
+      try { localStorage.removeItem(CMS_KEY); } catch (_) {}
+      cmsData = getDefaultCMS();
+      renderAllClinicSections();
+      openAdminModal('dentist');
+      admSavedMsg.classList.add('show');
+      setTimeout(() => admSavedMsg.classList.remove('show'), 2200);
+    });
+
+    /* ── Language Switcher ── */
+    const langButtons = Array.from(document.querySelectorAll('.lang-switch button[data-lang]'));
+
+    function applyLanguage(lang, persist = true) {
+      const next = (lang === 'ar' || lang === 'en' || lang === 'fr') ? lang : 'fr';
+      currentLang = next;
+      const dict = I18N[next];
+      SERVICES = dict.services;
+      STAGES = dict.stages;
+
+      document.documentElement.lang = next;
+      document.documentElement.dir = next === 'ar' ? 'rtl' : 'ltr';
+      document.title = dict.metaTitle;
+      const descMeta = document.querySelector('meta[name="description"]');
+      if (descMeta) descMeta.setAttribute('content', dict.metaDesc);
+      const ogTitle = document.querySelector('meta[property="og:title"]');
+      if (ogTitle) ogTitle.setAttribute('content', dict.metaTitle);
+      const ogDesc = document.querySelector('meta[property="og:description"]');
+      if (ogDesc) ogDesc.setAttribute('content', dict.metaDesc);
+      heroImg.alt = dict.heroAlt;
+      const waEl = document.getElementById('waFloat');
+      if (waEl && dict.whatsapp) {
+        waEl.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(dict.whatsapp.message)}`;
+      }
+
+      if (persist) {
+        try { localStorage.setItem(LANG_KEY, next); } catch (_) {}
+      }
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const val = lookupI18n(dict, el.getAttribute('data-i18n'));
+        if (val !== undefined) el.textContent = val;
+      });
+      document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+        const val = lookupI18n(dict, el.getAttribute('data-i18n-html'));
+        if (val !== undefined) el.innerHTML = val;
+      });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+        const val = lookupI18n(dict, el.getAttribute('data-i18n-placeholder'));
+        if (val !== undefined) el.setAttribute('placeholder', val);
+      });
+      document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
+        const val = lookupI18n(dict, el.getAttribute('data-i18n-aria'));
+        if (val !== undefined) el.setAttribute('aria-label', val);
+      });
+
+      langButtons.forEach((btn) => {
+        const active = btn.getAttribute('data-lang') === next;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+
+      while (glitchTimers.length) cancelAnimationFrame(glitchTimers.pop());
+      if (wipeCleanupTimer) clearTimeout(wipeCleanupTimer);
+      activeSlide = -1;
+      activeStage = -1;
+      galleryEl._h = 0;
+
+      buildServices();
+      buildStages();
+      splitBlock(copyA);
+      splitBlock(copyB);
+      renderCalendar();
+      renderAllClinicSections();
+
+      if (introDone) {
+        const rect = heroEl.getBoundingClientRect();
+        const maxScroll = Math.max(1, heroEl.offsetHeight - window.innerHeight);
+        const p = clamp(-rect.top / maxScroll);
+        if (p < 0.38) charsIn(copyA, true);
+        if (p > 0.46) charsIn(copyB, true);
+      }
+
+      heroFrame();
+      galleryFrame();
+      processFrame();
+    }
+
+    langButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const targetLang = btn.getAttribute('data-lang');
+        if (targetLang && targetLang !== currentLang) {
+          applyLanguage(targetLang, true);
+        }
+      });
+    });
+
+    if (currentLang !== 'fr') {
+      applyLanguage(currentLang, false);
+    }
 
     /* ── Main Loop ── */
     function tick(now) {
